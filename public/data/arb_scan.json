@@ -1,6 +1,6 @@
 {
   "schema": "arb_scan/2",
-  "generated_at": "2026-11-27T10:00:19.197Z",
+  "generated_at": "2026-12-03T12:10:23.516Z",
   "generator": {
     "repo": "prediction-alpha-bot",
     "git_sha": "e546d107c0ef",
@@ -8,10 +8,10 @@
   },
   "disclaimer": "Paper-only research. Not trading advice.",
   "health": {
-    "last_cycle_at": "2026-11-27T10:00:19.187Z",
-    "cycles_24h": 501,
-    "errors_24h": 423,
-    "scan_interval_ms": 156903,
+    "last_cycle_at": "2026-12-03T12:10:23.484Z",
+    "cycles_24h": 8,
+    "errors_24h": 0,
+    "scan_interval_ms": 82158,
     "configured_interval_ms": 10000,
     "alive": true
   },
@@ -27,8 +27,8 @@
     "fee_model_version": "2026-07-30"
   },
   "summary": {
-    "raw_candidates_24h": 3070,
-    "near_miss_24h": 320327,
+    "raw_candidates_24h": 15,
+    "near_miss_24h": 6376,
     "validated_24h": 0,
     "candidates_24h": 0,
     "paper_fired_24h": 0,
@@ -53,12 +53,12 @@
       "id": "within_market_fast_arb",
       "label": "Within-market YES+NO (Polymarket)",
       "class": "same_market_complement",
-      "raw_24h": 5,
-      "near_miss_24h": 320327,
+      "raw_24h": 0,
+      "near_miss_24h": 6376,
       "validated_24h": 0,
       "candidates_24h": 0,
       "paper_24h": 0,
-      "top_rejection": "non_positive_executable_edge"
+      "top_rejection": null
     },
     {
       "id": "clear_win_watch",
@@ -75,7 +75,7 @@
       "id": "cross_venue_yes_no_arb",
       "label": "Cross-venue YES/NO (Kalshi x Polymarket)",
       "class": "cross_venue_complement",
-      "raw_24h": 3065,
+      "raw_24h": 15,
       "near_miss_24h": 0,
       "validated_24h": 0,
       "candidates_24h": 0,
@@ -88,31 +88,31 @@
       "reason": "compound_kalshi_market",
       "label": "Kalshi market bundles several outcomes",
       "gate": 1,
-      "count": 2040
+      "count": 10
     },
     {
       "reason": "rule_review_not_equivalent",
       "label": "a person found the two rulebooks not equivalent",
       "gate": 1,
-      "count": 410
-    },
-    {
-      "reason": "non_positive_executable_edge",
-      "label": "edge gone at executable prices",
-      "gate": 3,
-      "count": 210
+      "count": 2
     },
     {
       "reason": "resolution_time_mismatch",
       "label": "resolution times differ",
       "gate": 1,
-      "count": 205
+      "count": 1
     },
     {
-      "reason": "below_min_net_edge",
-      "label": "net edge below the configured floor",
+      "reason": "non_positive_executable_edge",
+      "label": "edge gone at executable prices",
       "gate": 3,
-      "count": 205
+      "count": 1
+    },
+    {
+      "reason": "below_annualized_hurdle",
+      "label": "annualised net return below the hurdle rate",
+      "gate": 4,
+      "count": 1
     }
   ],
   "vocabulary": {
@@ -457,1179 +457,58 @@
   },
   "opportunities": [
     {
-      "id": "60f5027b-69a3-46b8-9caa-d7e8b89a4c75",
-      "strategy": "within_market_fast_arb",
-      "class": "same_market_complement",
+      "id": "506b75be-1b95-4da0-9102-7a8b83cccfef",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
       "venues": [
-        "polymarket"
+        "polymarket",
+        "kalshi"
       ],
-      "title": "Will Russia invade a NATO country by December 31, 2026?",
-      "market_ref": "will-russia-invade-a-nato-country-by-december-31-2026-793",
+      "title": "Will J.B. Pritzker win the 2028 Democratic presidential nomination?",
+      "market_ref": "will-jb-pritzker-win-the-2028-democratic-presidential-nomination-288",
       "legs": [
         {
           "venue": "polymarket",
           "side": "YES",
-          "price": 0.025,
-          "size_usd": 0.5003,
+          "price": 0.018366,
+          "size_usd": 551.6474,
           "role": "taker",
-          "fee_usd": 0.0244
+          "fee_usd": 21.6606
         },
         {
-          "venue": "polymarket",
+          "venue": "kalshi",
           "side": "NO",
-          "price": 0.985,
-          "size_usd": 19.7099,
+          "price": 0.975,
+          "size_usd": 29285.4315,
           "role": "taker",
-          "fee_usd": 0.0148
+          "fee_usd": 51.25
         }
       ],
-      "gross_edge_bps": -99.01,
-      "executable_net_edge_bps": -118.39,
-      "net_profit_usd": null,
-      "depth_usd": 121040.9799,
-      "capital_usd": 20.2101,
-      "days_to_resolution": 35.0814,
-      "annualized_pct": -12.32,
+      "gross_edge_bps": 66.78,
+      "executable_net_edge_bps": 42.35,
+      "net_profit_usd": 126.35,
+      "depth_usd": 29796.0493,
+      "capital_usd": 29837.0789,
+      "days_to_resolution": 705.1196,
+      "annualized_pct": 0.22,
       "hurdle_met": false,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": "2027-01-01T04:59:00.000Z"
-      },
-      "status": "rejected",
-      "rejection_reason": "non_positive_executable_edge",
-      "gate_failed": 3,
-      "rule_match": "reviewed",
-      "rule_screen": "structural",
-      "rule_review": null,
-      "first_seen_at": "2026-11-27T02:59:04.401Z",
-      "last_seen_at": "2026-11-27T03:01:45.540Z",
-      "open_seconds": 161
-    },
-    {
-      "id": "0f3091f0-9205-45cb-b5be-e1758f0e1059",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9611,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "10d7458b-d044-4f50-ba99-7fc703e70ee5",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will Donald Trump win the 2028 US Presidential Election?",
-      "market_ref": "will-donald-trump-win-the-2028-us-presidential-election",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 786.3785,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": "2029-01-21T15:00:00.000Z",
-        "polymarket": "2028-11-07T00:00:00.000Z"
-      },
-      "status": "rejected",
-      "rejection_reason": "rule_review_not_equivalent",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "resolution_time_mismatch",
-      "rule_review": "not_equivalent",
-      "first_seen_at": "2026-11-26T10:02:55.747Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z",
-      "open_seconds": 71524
-    },
-    {
-      "id": "17d88bc0-96de-484d-9e02-b8af9366172f",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9611,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "208d924d-2a8f-4529-a800-a629348672ef",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will J.B. Pritzker win the 2028 Democratic presidential nomination?",
-      "market_ref": "will-jb-pritzker-win-the-2028-democratic-presidential-nomination-288",
-      "legs": [],
-      "gross_edge_bps": 70,
-      "executable_net_edge_bps": 46,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 711.3785,
-      "annualized_pct": null,
-      "hurdle_met": null,
       "capital_lock_class": "long",
       "resolution_at_by_venue": {
         "kalshi": "2028-11-07T15:00:00.000Z",
         "polymarket": "2028-11-07T00:00:00.000Z"
       },
       "status": "rejected",
-      "rejection_reason": "below_min_net_edge",
-      "gate_failed": 3,
+      "rejection_reason": "below_annualized_hurdle",
+      "gate_failed": 4,
       "rule_match": "unverified",
       "rule_screen": "passed",
       "rule_review": "pending",
-      "first_seen_at": "2026-11-26T10:02:55.747Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z",
-      "open_seconds": 71524
-    },
-    {
-      "id": "34e80b38-0890-44ce-badb-cc17b2f8695b",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9611,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z",
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z",
       "open_seconds": 0
     },
     {
-      "id": "47a0ad9d-c06b-45c6-9fd2-0935d554407a",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9611,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "49ef7587-28d7-4ad9-a637-55b6993b76d9",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9611,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "5fd1ee85-fa1c-427e-a2ce-d87393fb90e8",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will Trump recognize Somaliland before 2027?",
-      "market_ref": "will-trump-recognize-somaliland-before-2027",
-      "legs": [],
-      "gross_edge_bps": -140,
-      "executable_net_edge_bps": -165,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 35.3785,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": "2027-01-01T15:00:00.000Z",
-        "polymarket": "2027-01-01T04:59:00.000Z"
-      },
-      "status": "rejected",
-      "rejection_reason": "non_positive_executable_edge",
-      "gate_failed": 3,
-      "rule_match": "unverified",
-      "rule_screen": "passed",
-      "rule_review": "pending",
-      "first_seen_at": "2026-11-26T10:02:55.747Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z",
-      "open_seconds": 71524
-    },
-    {
-      "id": "6109d842-472c-4f50-b2fd-7b66398e0b60",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9611,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "d19f6c8d-11b8-4552-83c3-31a9904e49f0",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9611,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "d97eccc4-e8d8-4055-bbc7-3f7387f6382e",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will Marco Rubio win the 2028 US Presidential Election?",
-      "market_ref": "will-marco-rubio-win-the-2028-us-presidential-election",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 786.3785,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": "2029-01-21T15:00:00.000Z",
-        "polymarket": "2028-11-07T00:00:00.000Z"
-      },
-      "status": "rejected",
-      "rejection_reason": "rule_review_not_equivalent",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "resolution_time_mismatch",
-      "rule_review": "not_equivalent",
-      "first_seen_at": "2026-11-26T10:02:55.747Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z",
-      "open_seconds": 71524
-    },
-    {
-      "id": "ea7bad88-a3b7-422f-8170-b923036d62f6",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will Marine Le Pen win the 2027 French presidential election?",
-      "market_ref": "will-marine-le-pen-win-the-2027-french-presidential-election",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 185.3368,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": "2027-05-31T14:00:00.000Z",
-        "polymarket": "2027-04-30T00:00:00.000Z"
-      },
-      "status": "rejected",
-      "rejection_reason": "resolution_time_mismatch",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "resolution_time_mismatch",
-      "rule_review": "pending",
-      "first_seen_at": "2026-11-26T10:02:55.747Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z",
-      "open_seconds": 71524
-    },
-    {
-      "id": "f027bd0c-9abb-4de9-a128-db26813115c2",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9611,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "f538d940-7ab3-4cec-9675-ef40906f74da",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will Drake release a new song in 2026?",
-      "market_ref": "will-drake-release-a-new-song-in-2026",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 33.7535,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "ffff3c0c-a4fc-48a7-85be-1a84d9c36f81",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9611,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "03b14cdf-9b37-49a9-bd85-af31ccb3f5b8",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will New Zealand recognize Palestine before 2027?",
-      "market_ref": "will-new-zealand-recognize-palestine-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9652,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "0d7329cf-7409-4797-b8ac-e437445b5173",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9652,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "148209ed-02f9-4e4b-96e0-ddddb5cc751a",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will Person AL win the 2028 US Presidential Election?",
-      "market_ref": "will-person-al-win-the-2028-us-presidential-election",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 710.7575,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "3c31cb8b-0240-43ed-9ca4-b0110a16e114",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9652,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "3d402716-93f9-4d52-9cb3-6a761aaa2eba",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9652,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "4a12ed05-f0b7-4c10-9dec-d2e8ad83c9c3",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9652,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "8f78f3b5-7ec5-47a1-a61c-49b94c53821d",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9652,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "ac2e72a7-9384-4221-80fd-5eea056bee2b",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9652,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "dc10e5ef-6740-4a79-9aaa-48aee4040caa",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9652,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "ed1952be-b3dc-46c5-8e56-dafba7a8c4b6",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will Person AL win the 2028 US Presidential Election?",
-      "market_ref": "will-person-al-win-the-2028-us-presidential-election",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 710.7575,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "0102227a-52db-40c4-8ced-208263e98045",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9692,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "19e6a616-229f-4cec-a21f-f426ce84e03f",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will Party F win the 2028 US Presidential Election?",
-      "market_ref": "will-party-f-win-the-2028-us-presidential-election",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 710.7616,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "49ad8ddf-9c2d-41bf-a185-67cf5068ba65",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9692,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "5435f0cf-43ad-4c30-85ff-552d381dab9b",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will Party A win the 2028 US Presidential Election?",
-      "market_ref": "will-party-a-win-the-2028-us-presidential-election",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 710.7616,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "5dc3b4f4-5e40-429a-bdaf-668d3445664f",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will Party C win the 2028 US Presidential Election?",
-      "market_ref": "will-party-c-win-the-2028-us-presidential-election",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 710.7616,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "5defba8c-6803-42af-bc96-7e9a994181d3",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9692,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "978ff373-bf24-4418-8d2e-b23665b80ed3",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will Party G win the 2028 US Presidential Election?",
-      "market_ref": "will-party-g-win-the-2028-us-presidential-election",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 710.7616,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "a9754b9a-21c0-42c7-83c6-c0776bf179fc",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will Party E win the 2028 US Presidential Election?",
-      "market_ref": "will-party-e-win-the-2028-us-presidential-election",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 710.7616,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "cba8b1e8-fa7a-4e4a-9cc0-ee5c38a3ec1c",
+      "id": "1c3d6aa3-19f9-43c1-9d9a-1d2ad8a8f438",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
@@ -1644,7 +523,7 @@
       "net_profit_usd": null,
       "depth_usd": 0,
       "capital_usd": 0,
-      "days_to_resolution": 710.7616,
+      "days_to_resolution": 704.4939,
       "annualized_pct": null,
       "hurdle_met": null,
       "capital_lock_class": "long",
@@ -1658,27 +537,61 @@
       "rule_match": "mismatch",
       "rule_screen": "compound_market",
       "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z",
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z",
       "open_seconds": 0
     },
     {
-      "id": "deced3b9-fc43-4151-95df-10d1cfe65e71",
+      "id": "2c7ef4d6-6787-453b-bb60-89a2791f792e",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
         "kalshi",
         "polymarket"
       ],
-      "title": "Will Party D win the 2028 US Presidential Election?",
-      "market_ref": "will-party-d-win-the-2028-us-presidential-election",
+      "title": "Will Donald Trump win the 2028 US Presidential Election?",
+      "market_ref": "will-donald-trump-win-the-2028-us-presidential-election",
       "legs": [],
       "gross_edge_bps": null,
       "executable_net_edge_bps": null,
       "net_profit_usd": null,
       "depth_usd": 0,
       "capital_usd": 0,
-      "days_to_resolution": 710.7616,
+      "days_to_resolution": 780.1189,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": "2029-01-21T15:00:00.000Z",
+        "polymarket": "2028-11-07T00:00:00.000Z"
+      },
+      "status": "rejected",
+      "rejection_reason": "rule_review_not_equivalent",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "resolution_time_mismatch",
+      "rule_review": "not_equivalent",
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z",
+      "open_seconds": 0
+    },
+    {
+      "id": "4a61203e-3f3f-4403-8d9f-9891d1f6e5ff",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will Party C win the 2028 US Presidential Election?",
+      "market_ref": "will-party-c-win-the-2028-us-presidential-election",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 704.4939,
       "annualized_pct": null,
       "hurdle_met": null,
       "capital_lock_class": "long",
@@ -1692,12 +605,12 @@
       "rule_match": "mismatch",
       "rule_screen": "compound_market",
       "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z",
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z",
       "open_seconds": 0
     },
     {
-      "id": "203ab802-d416-43b5-9597-6dc123b073b0",
+      "id": "74b37487-660c-4141-9cc6-677beaf39775",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
@@ -1712,7 +625,7 @@
       "net_profit_usd": null,
       "depth_usd": 0,
       "capital_usd": 0,
-      "days_to_resolution": 34.9734,
+      "days_to_resolution": 28.7015,
       "annualized_pct": null,
       "hurdle_met": null,
       "capital_lock_class": "long",
@@ -1726,12 +639,46 @@
       "rule_match": "mismatch",
       "rule_screen": "compound_market",
       "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z",
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z",
       "open_seconds": 0
     },
     {
-      "id": "2d158b04-3298-4367-afd5-33e7e80627c7",
+      "id": "7cdd400c-7b36-480e-b873-9cfdaa95e61b",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will Marco Rubio win the 2028 US Presidential Election?",
+      "market_ref": "will-marco-rubio-win-the-2028-us-presidential-election",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 780.1189,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": "2029-01-21T15:00:00.000Z",
+        "polymarket": "2028-11-07T00:00:00.000Z"
+      },
+      "status": "rejected",
+      "rejection_reason": "rule_review_not_equivalent",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "resolution_time_mismatch",
+      "rule_review": "not_equivalent",
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z",
+      "open_seconds": 0
+    },
+    {
+      "id": "92b55b87-0193-4a27-aa5b-402fae3e65b4",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
@@ -1746,7 +693,7 @@
       "net_profit_usd": null,
       "depth_usd": 0,
       "capital_usd": 0,
-      "days_to_resolution": 710.7657,
+      "days_to_resolution": 704.4939,
       "annualized_pct": null,
       "hurdle_met": null,
       "capital_lock_class": "long",
@@ -1760,12 +707,12 @@
       "rule_match": "mismatch",
       "rule_screen": "compound_market",
       "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z",
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z",
       "open_seconds": 0
     },
     {
-      "id": "35d707e8-6b8e-4ead-91d3-b4845dd61253",
+      "id": "b3cf5a44-f2ba-4d9a-bed5-49718a9505f1",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
@@ -1780,7 +727,7 @@
       "net_profit_usd": null,
       "depth_usd": 0,
       "capital_usd": 0,
-      "days_to_resolution": 34.9734,
+      "days_to_resolution": 28.7015,
       "annualized_pct": null,
       "hurdle_met": null,
       "capital_lock_class": "long",
@@ -1794,61 +741,61 @@
       "rule_match": "mismatch",
       "rule_screen": "compound_market",
       "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z",
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z",
       "open_seconds": 0
     },
     {
-      "id": "54cb3e41-6685-4cbb-8fab-54ce04189fc1",
+      "id": "be624c21-e5bc-4851-933b-3667f8d037fb",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
         "kalshi",
         "polymarket"
       ],
-      "title": "Will New Zealand recognize Palestine before 2027?",
-      "market_ref": "will-new-zealand-recognize-palestine-before-2027",
+      "title": "Will Trump recognize Somaliland before 2027?",
+      "market_ref": "will-trump-recognize-somaliland-before-2027",
       "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
+      "gross_edge_bps": -60,
+      "executable_net_edge_bps": -84,
       "net_profit_usd": null,
       "depth_usd": 0,
       "capital_usd": 0,
-      "days_to_resolution": 34.9734,
+      "days_to_resolution": 29.1189,
       "annualized_pct": null,
       "hurdle_met": null,
       "capital_lock_class": "long",
       "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
+        "kalshi": "2027-01-01T15:00:00.000Z",
+        "polymarket": "2027-01-01T04:59:00.000Z"
       },
       "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z",
+      "rejection_reason": "non_positive_executable_edge",
+      "gate_failed": 3,
+      "rule_match": "unverified",
+      "rule_screen": "passed",
+      "rule_review": "pending",
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z",
       "open_seconds": 0
     },
     {
-      "id": "59942062-39cf-4f3f-8d3e-6f5475cceedf",
+      "id": "bec5407c-fbda-4bcf-8f36-ca595dd41f21",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
         "kalshi",
         "polymarket"
       ],
-      "title": "Will New Zealand recognize Palestine before 2027?",
-      "market_ref": "will-new-zealand-recognize-palestine-before-2027",
+      "title": "U.S. agrees to a new trade deal with \"South Africa\" before 2027?",
+      "market_ref": "us-agrees-to-a-new-trade-deal-with-south-africa-before-2027",
       "legs": [],
       "gross_edge_bps": null,
       "executable_net_edge_bps": null,
       "net_profit_usd": null,
       "depth_usd": 0,
       "capital_usd": 0,
-      "days_to_resolution": 34.9734,
+      "days_to_resolution": 28.7015,
       "annualized_pct": null,
       "hurdle_met": null,
       "capital_lock_class": "long",
@@ -1862,27 +809,27 @@
       "rule_match": "mismatch",
       "rule_screen": "compound_market",
       "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z",
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z",
       "open_seconds": 0
     },
     {
-      "id": "5e94b65e-534b-4fab-a91b-4ebb9389eeb6",
+      "id": "ceacd68c-554d-434a-8dc6-78c2cd7f84a2",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
         "kalshi",
         "polymarket"
       ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
+      "title": "Will Party A win the 2028 US Presidential Election?",
+      "market_ref": "will-party-a-win-the-2028-us-presidential-election",
       "legs": [],
       "gross_edge_bps": null,
       "executable_net_edge_bps": null,
       "net_profit_usd": null,
       "depth_usd": 0,
       "capital_usd": 0,
-      "days_to_resolution": 34.9734,
+      "days_to_resolution": 704.4939,
       "annualized_pct": null,
       "hurdle_met": null,
       "capital_lock_class": "long",
@@ -1896,61 +843,61 @@
       "rule_match": "mismatch",
       "rule_screen": "compound_market",
       "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z",
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z",
       "open_seconds": 0
     },
     {
-      "id": "764388e2-9fbb-41c5-8728-eaed2287e798",
+      "id": "d935b1c6-dca4-4383-885e-e76f0bc26097",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
         "kalshi",
         "polymarket"
       ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
+      "title": "Will Marine Le Pen win the 2027 French presidential election?",
+      "market_ref": "will-marine-le-pen-win-the-2027-french-presidential-election",
       "legs": [],
       "gross_edge_bps": null,
       "executable_net_edge_bps": null,
       "net_profit_usd": null,
       "depth_usd": 0,
       "capital_usd": 0,
-      "days_to_resolution": 34.9734,
+      "days_to_resolution": 179.0772,
       "annualized_pct": null,
       "hurdle_met": null,
       "capital_lock_class": "long",
       "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
+        "kalshi": "2027-05-31T14:00:00.000Z",
+        "polymarket": "2027-04-30T00:00:00.000Z"
       },
       "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
+      "rejection_reason": "resolution_time_mismatch",
       "gate_failed": 1,
       "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z",
+      "rule_screen": "resolution_time_mismatch",
+      "rule_review": "pending",
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z",
       "open_seconds": 0
     },
     {
-      "id": "7bf8863d-8ba0-41a4-999b-7e126f69cdf4",
+      "id": "e033376a-7996-47b3-a058-ffbd9d892af1",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
         "kalshi",
         "polymarket"
       ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
+      "title": "U.S. agrees to a new trade deal with \"South Africa\" before 2027?",
+      "market_ref": "us-agrees-to-a-new-trade-deal-with-south-africa-before-2027",
       "legs": [],
       "gross_edge_bps": null,
       "executable_net_edge_bps": null,
       "net_profit_usd": null,
       "depth_usd": 0,
       "capital_usd": 0,
-      "days_to_resolution": 34.9734,
+      "days_to_resolution": 28.7015,
       "annualized_pct": null,
       "hurdle_met": null,
       "capital_lock_class": "long",
@@ -1964,27 +911,27 @@
       "rule_match": "mismatch",
       "rule_screen": "compound_market",
       "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z",
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z",
       "open_seconds": 0
     },
     {
-      "id": "9bd21f75-8857-47c3-8563-0784cf4d3562",
+      "id": "f1c0057a-f7eb-4790-9f77-b713690b58fb",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
         "kalshi",
         "polymarket"
       ],
-      "title": "Will New Zealand recognize Palestine before 2027?",
-      "market_ref": "will-new-zealand-recognize-palestine-before-2027",
+      "title": "Will Party D win the 2028 US Presidential Election?",
+      "market_ref": "will-party-d-win-the-2028-us-presidential-election",
       "legs": [],
       "gross_edge_bps": null,
       "executable_net_edge_bps": null,
       "net_profit_usd": null,
       "depth_usd": 0,
       "capital_usd": 0,
-      "days_to_resolution": 34.9734,
+      "days_to_resolution": 704.4939,
       "annualized_pct": null,
       "hurdle_met": null,
       "capital_lock_class": "long",
@@ -1998,27 +945,27 @@
       "rule_match": "mismatch",
       "rule_screen": "compound_market",
       "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z",
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z",
       "open_seconds": 0
     },
     {
-      "id": "bd0bebc7-b949-4fbf-b40b-26a8b6fc70c2",
+      "id": "f540ef09-b27e-469d-8111-d93a697e3ae2",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
         "kalshi",
         "polymarket"
       ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
+      "title": "Will Marco Rubio win the 2028 US Presidential Election?",
+      "market_ref": "will-marco-rubio-win-the-2028-us-presidential-election",
       "legs": [],
       "gross_edge_bps": null,
       "executable_net_edge_bps": null,
       "net_profit_usd": null,
       "depth_usd": 0,
       "capital_usd": 0,
-      "days_to_resolution": 34.9734,
+      "days_to_resolution": 705.7015,
       "annualized_pct": null,
       "hurdle_met": null,
       "capital_lock_class": "long",
@@ -2032,144 +979,8 @@
       "rule_match": "mismatch",
       "rule_screen": "compound_market",
       "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "09bc75c4-76f7-4402-8713-5054d8ef7365",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9776,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:31:16.018Z",
-      "last_seen_at": "2026-11-27T05:31:16.018Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "29347c19-3abe-428c-b5f2-362e85b10f24",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9776,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:31:16.018Z",
-      "last_seen_at": "2026-11-27T05:31:16.018Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "7261935a-8ce8-421e-a9df-204e7b26fc04",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9776,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:31:16.018Z",
-      "last_seen_at": "2026-11-27T05:31:16.018Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "7a16fb70-2c0b-4aa1-baec-d815348c4cc3",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 34.9776,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-11-27T05:31:16.018Z",
-      "last_seen_at": "2026-11-27T05:31:16.018Z",
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z",
       "open_seconds": 0
     }
   ],
@@ -2180,25 +991,25 @@
       "reason": "compound_kalshi_market",
       "label": "Kalshi market bundles several outcomes",
       "gate": 1,
-      "count_24h": 2040,
+      "count_24h": 10,
       "examples": [
         {
-          "id": "f538d940-7ab3-4cec-9675-ef40906f74da",
+          "id": "bec5407c-fbda-4bcf-8f36-ca595dd41f21",
           "strategy": "cross_venue_yes_no_arb",
           "class": "cross_venue_complement",
           "venues": [
             "kalshi",
             "polymarket"
           ],
-          "title": "Will Drake release a new song in 2026?",
-          "market_ref": "will-drake-release-a-new-song-in-2026",
+          "title": "U.S. agrees to a new trade deal with \"South Africa\" before 2027?",
+          "market_ref": "us-agrees-to-a-new-trade-deal-with-south-africa-before-2027",
           "legs": [],
           "gross_edge_bps": null,
           "executable_net_edge_bps": null,
           "net_profit_usd": null,
           "depth_usd": 0,
           "capital_usd": 0,
-          "days_to_resolution": 33.7535,
+          "days_to_resolution": 28.7015,
           "annualized_pct": null,
           "hurdle_met": null,
           "capital_lock_class": "long",
@@ -2212,27 +1023,27 @@
           "rule_match": "mismatch",
           "rule_screen": "compound_market",
           "rule_review": "none",
-          "first_seen_at": "2026-11-27T05:55:00.264Z",
-          "last_seen_at": "2026-11-27T05:55:00.264Z",
+          "first_seen_at": "2026-12-03T12:08:50.306Z",
+          "last_seen_at": "2026-12-03T12:08:50.306Z",
           "open_seconds": 0
         },
         {
-          "id": "34e80b38-0890-44ce-badb-cc17b2f8695b",
+          "id": "e033376a-7996-47b3-a058-ffbd9d892af1",
           "strategy": "cross_venue_yes_no_arb",
           "class": "cross_venue_complement",
           "venues": [
             "kalshi",
             "polymarket"
           ],
-          "title": "Will North Korea invade South Korea before 2027?",
-          "market_ref": "will-north-korea-invade-south-korea-before-2027",
+          "title": "U.S. agrees to a new trade deal with \"South Africa\" before 2027?",
+          "market_ref": "us-agrees-to-a-new-trade-deal-with-south-africa-before-2027",
           "legs": [],
           "gross_edge_bps": null,
           "executable_net_edge_bps": null,
           "net_profit_usd": null,
           "depth_usd": 0,
           "capital_usd": 0,
-          "days_to_resolution": 34.9611,
+          "days_to_resolution": 28.7015,
           "annualized_pct": null,
           "hurdle_met": null,
           "capital_lock_class": "long",
@@ -2246,156 +1057,12 @@
           "rule_match": "mismatch",
           "rule_screen": "compound_market",
           "rule_review": "none",
-          "first_seen_at": "2026-11-27T05:55:00.264Z",
-          "last_seen_at": "2026-11-27T05:55:00.264Z",
+          "first_seen_at": "2026-12-03T12:08:50.306Z",
+          "last_seen_at": "2026-12-03T12:08:50.306Z",
           "open_seconds": 0
         },
         {
-          "id": "17d88bc0-96de-484d-9e02-b8af9366172f",
-          "strategy": "cross_venue_yes_no_arb",
-          "class": "cross_venue_complement",
-          "venues": [
-            "kalshi",
-            "polymarket"
-          ],
-          "title": "Will North Korea invade South Korea before 2027?",
-          "market_ref": "will-north-korea-invade-south-korea-before-2027",
-          "legs": [],
-          "gross_edge_bps": null,
-          "executable_net_edge_bps": null,
-          "net_profit_usd": null,
-          "depth_usd": 0,
-          "capital_usd": 0,
-          "days_to_resolution": 34.9611,
-          "annualized_pct": null,
-          "hurdle_met": null,
-          "capital_lock_class": "long",
-          "resolution_at_by_venue": {
-            "kalshi": null,
-            "polymarket": null
-          },
-          "status": "rejected",
-          "rejection_reason": "compound_kalshi_market",
-          "gate_failed": 1,
-          "rule_match": "mismatch",
-          "rule_screen": "compound_market",
-          "rule_review": "none",
-          "first_seen_at": "2026-11-27T05:55:00.264Z",
-          "last_seen_at": "2026-11-27T05:55:00.264Z",
-          "open_seconds": 0
-        },
-        {
-          "id": "d19f6c8d-11b8-4552-83c3-31a9904e49f0",
-          "strategy": "cross_venue_yes_no_arb",
-          "class": "cross_venue_complement",
-          "venues": [
-            "kalshi",
-            "polymarket"
-          ],
-          "title": "Will North Korea invade South Korea before 2027?",
-          "market_ref": "will-north-korea-invade-south-korea-before-2027",
-          "legs": [],
-          "gross_edge_bps": null,
-          "executable_net_edge_bps": null,
-          "net_profit_usd": null,
-          "depth_usd": 0,
-          "capital_usd": 0,
-          "days_to_resolution": 34.9611,
-          "annualized_pct": null,
-          "hurdle_met": null,
-          "capital_lock_class": "long",
-          "resolution_at_by_venue": {
-            "kalshi": null,
-            "polymarket": null
-          },
-          "status": "rejected",
-          "rejection_reason": "compound_kalshi_market",
-          "gate_failed": 1,
-          "rule_match": "mismatch",
-          "rule_screen": "compound_market",
-          "rule_review": "none",
-          "first_seen_at": "2026-11-27T05:55:00.264Z",
-          "last_seen_at": "2026-11-27T05:55:00.264Z",
-          "open_seconds": 0
-        },
-        {
-          "id": "ffff3c0c-a4fc-48a7-85be-1a84d9c36f81",
-          "strategy": "cross_venue_yes_no_arb",
-          "class": "cross_venue_complement",
-          "venues": [
-            "kalshi",
-            "polymarket"
-          ],
-          "title": "Will North Korea invade South Korea before 2027?",
-          "market_ref": "will-north-korea-invade-south-korea-before-2027",
-          "legs": [],
-          "gross_edge_bps": null,
-          "executable_net_edge_bps": null,
-          "net_profit_usd": null,
-          "depth_usd": 0,
-          "capital_usd": 0,
-          "days_to_resolution": 34.9611,
-          "annualized_pct": null,
-          "hurdle_met": null,
-          "capital_lock_class": "long",
-          "resolution_at_by_venue": {
-            "kalshi": null,
-            "polymarket": null
-          },
-          "status": "rejected",
-          "rejection_reason": "compound_kalshi_market",
-          "gate_failed": 1,
-          "rule_match": "mismatch",
-          "rule_screen": "compound_market",
-          "rule_review": "none",
-          "first_seen_at": "2026-11-27T05:55:00.264Z",
-          "last_seen_at": "2026-11-27T05:55:00.264Z",
-          "open_seconds": 0
-        }
-      ]
-    },
-    {
-      "reason": "rule_review_not_equivalent",
-      "label": "a person found the two rulebooks not equivalent",
-      "gate": 1,
-      "count_24h": 410,
-      "examples": [
-        {
-          "id": "10d7458b-d044-4f50-ba99-7fc703e70ee5",
-          "strategy": "cross_venue_yes_no_arb",
-          "class": "cross_venue_complement",
-          "venues": [
-            "kalshi",
-            "polymarket"
-          ],
-          "title": "Will Donald Trump win the 2028 US Presidential Election?",
-          "market_ref": "will-donald-trump-win-the-2028-us-presidential-election",
-          "legs": [],
-          "gross_edge_bps": null,
-          "executable_net_edge_bps": null,
-          "net_profit_usd": null,
-          "depth_usd": 0,
-          "capital_usd": 0,
-          "days_to_resolution": 786.3785,
-          "annualized_pct": null,
-          "hurdle_met": null,
-          "capital_lock_class": "long",
-          "resolution_at_by_venue": {
-            "kalshi": "2029-01-21T15:00:00.000Z",
-            "polymarket": "2028-11-07T00:00:00.000Z"
-          },
-          "status": "rejected",
-          "rejection_reason": "rule_review_not_equivalent",
-          "gate_failed": 1,
-          "rule_match": "mismatch",
-          "rule_screen": "resolution_time_mismatch",
-          "rule_review": "not_equivalent",
-          "first_seen_at": "2026-11-26T10:02:55.747Z",
-          "last_seen_at": "2026-11-27T05:55:00.264Z",
-          "open_seconds": 71524
-        },
-        {
-          "id": "d97eccc4-e8d8-4055-bbc7-3f7387f6382e",
+          "id": "f540ef09-b27e-469d-8111-d93a697e3ae2",
           "strategy": "cross_venue_yes_no_arb",
           "class": "cross_venue_complement",
           "venues": [
@@ -2410,7 +1077,117 @@
           "net_profit_usd": null,
           "depth_usd": 0,
           "capital_usd": 0,
-          "days_to_resolution": 786.3785,
+          "days_to_resolution": 705.7015,
+          "annualized_pct": null,
+          "hurdle_met": null,
+          "capital_lock_class": "long",
+          "resolution_at_by_venue": {
+            "kalshi": null,
+            "polymarket": null
+          },
+          "status": "rejected",
+          "rejection_reason": "compound_kalshi_market",
+          "gate_failed": 1,
+          "rule_match": "mismatch",
+          "rule_screen": "compound_market",
+          "rule_review": "none",
+          "first_seen_at": "2026-12-03T12:08:50.306Z",
+          "last_seen_at": "2026-12-03T12:08:50.306Z",
+          "open_seconds": 0
+        },
+        {
+          "id": "b3cf5a44-f2ba-4d9a-bed5-49718a9505f1",
+          "strategy": "cross_venue_yes_no_arb",
+          "class": "cross_venue_complement",
+          "venues": [
+            "kalshi",
+            "polymarket"
+          ],
+          "title": "Will North Korea invade South Korea before 2027?",
+          "market_ref": "will-north-korea-invade-south-korea-before-2027",
+          "legs": [],
+          "gross_edge_bps": null,
+          "executable_net_edge_bps": null,
+          "net_profit_usd": null,
+          "depth_usd": 0,
+          "capital_usd": 0,
+          "days_to_resolution": 28.7015,
+          "annualized_pct": null,
+          "hurdle_met": null,
+          "capital_lock_class": "long",
+          "resolution_at_by_venue": {
+            "kalshi": null,
+            "polymarket": null
+          },
+          "status": "rejected",
+          "rejection_reason": "compound_kalshi_market",
+          "gate_failed": 1,
+          "rule_match": "mismatch",
+          "rule_screen": "compound_market",
+          "rule_review": "none",
+          "first_seen_at": "2026-12-03T12:08:50.306Z",
+          "last_seen_at": "2026-12-03T12:08:50.306Z",
+          "open_seconds": 0
+        },
+        {
+          "id": "74b37487-660c-4141-9cc6-677beaf39775",
+          "strategy": "cross_venue_yes_no_arb",
+          "class": "cross_venue_complement",
+          "venues": [
+            "kalshi",
+            "polymarket"
+          ],
+          "title": "Will North Korea invade South Korea before 2027?",
+          "market_ref": "will-north-korea-invade-south-korea-before-2027",
+          "legs": [],
+          "gross_edge_bps": null,
+          "executable_net_edge_bps": null,
+          "net_profit_usd": null,
+          "depth_usd": 0,
+          "capital_usd": 0,
+          "days_to_resolution": 28.7015,
+          "annualized_pct": null,
+          "hurdle_met": null,
+          "capital_lock_class": "long",
+          "resolution_at_by_venue": {
+            "kalshi": null,
+            "polymarket": null
+          },
+          "status": "rejected",
+          "rejection_reason": "compound_kalshi_market",
+          "gate_failed": 1,
+          "rule_match": "mismatch",
+          "rule_screen": "compound_market",
+          "rule_review": "none",
+          "first_seen_at": "2026-12-03T12:08:50.306Z",
+          "last_seen_at": "2026-12-03T12:08:50.306Z",
+          "open_seconds": 0
+        }
+      ]
+    },
+    {
+      "reason": "rule_review_not_equivalent",
+      "label": "a person found the two rulebooks not equivalent",
+      "gate": 1,
+      "count_24h": 2,
+      "examples": [
+        {
+          "id": "2c7ef4d6-6787-453b-bb60-89a2791f792e",
+          "strategy": "cross_venue_yes_no_arb",
+          "class": "cross_venue_complement",
+          "venues": [
+            "kalshi",
+            "polymarket"
+          ],
+          "title": "Will Donald Trump win the 2028 US Presidential Election?",
+          "market_ref": "will-donald-trump-win-the-2028-us-presidential-election",
+          "legs": [],
+          "gross_edge_bps": null,
+          "executable_net_edge_bps": null,
+          "net_profit_usd": null,
+          "depth_usd": 0,
+          "capital_usd": 0,
+          "days_to_resolution": 780.1189,
           "annualized_pct": null,
           "hurdle_met": null,
           "capital_lock_class": "long",
@@ -2424,101 +1201,43 @@
           "rule_match": "mismatch",
           "rule_screen": "resolution_time_mismatch",
           "rule_review": "not_equivalent",
-          "first_seen_at": "2026-11-26T10:02:55.747Z",
-          "last_seen_at": "2026-11-27T05:55:00.264Z",
-          "open_seconds": 71524
-        }
-      ]
-    },
-    {
-      "reason": "non_positive_executable_edge",
-      "label": "edge gone at executable prices",
-      "gate": 3,
-      "count_24h": 210,
-      "examples": [
+          "first_seen_at": "2026-12-03T12:08:50.306Z",
+          "last_seen_at": "2026-12-03T12:08:50.306Z",
+          "open_seconds": 0
+        },
         {
-          "id": "5fd1ee85-fa1c-427e-a2ce-d87393fb90e8",
+          "id": "7cdd400c-7b36-480e-b873-9cfdaa95e61b",
           "strategy": "cross_venue_yes_no_arb",
           "class": "cross_venue_complement",
           "venues": [
             "kalshi",
             "polymarket"
           ],
-          "title": "Will Trump recognize Somaliland before 2027?",
-          "market_ref": "will-trump-recognize-somaliland-before-2027",
+          "title": "Will Marco Rubio win the 2028 US Presidential Election?",
+          "market_ref": "will-marco-rubio-win-the-2028-us-presidential-election",
           "legs": [],
-          "gross_edge_bps": -140,
-          "executable_net_edge_bps": -165,
+          "gross_edge_bps": null,
+          "executable_net_edge_bps": null,
           "net_profit_usd": null,
           "depth_usd": 0,
           "capital_usd": 0,
-          "days_to_resolution": 35.3785,
+          "days_to_resolution": 780.1189,
           "annualized_pct": null,
           "hurdle_met": null,
           "capital_lock_class": "long",
           "resolution_at_by_venue": {
-            "kalshi": "2027-01-01T15:00:00.000Z",
-            "polymarket": "2027-01-01T04:59:00.000Z"
+            "kalshi": "2029-01-21T15:00:00.000Z",
+            "polymarket": "2028-11-07T00:00:00.000Z"
           },
           "status": "rejected",
-          "rejection_reason": "non_positive_executable_edge",
-          "gate_failed": 3,
-          "rule_match": "unverified",
-          "rule_screen": "passed",
-          "rule_review": "pending",
-          "first_seen_at": "2026-11-26T10:02:55.747Z",
-          "last_seen_at": "2026-11-27T05:55:00.264Z",
-          "open_seconds": 71524
-        },
-        {
-          "id": "60f5027b-69a3-46b8-9caa-d7e8b89a4c75",
-          "strategy": "within_market_fast_arb",
-          "class": "same_market_complement",
-          "venues": [
-            "polymarket"
-          ],
-          "title": "Will Russia invade a NATO country by December 31, 2026?",
-          "market_ref": "will-russia-invade-a-nato-country-by-december-31-2026-793",
-          "legs": [
-            {
-              "venue": "polymarket",
-              "side": "YES",
-              "price": 0.025,
-              "size_usd": 0.5003,
-              "role": "taker",
-              "fee_usd": 0.0244
-            },
-            {
-              "venue": "polymarket",
-              "side": "NO",
-              "price": 0.985,
-              "size_usd": 19.7099,
-              "role": "taker",
-              "fee_usd": 0.0148
-            }
-          ],
-          "gross_edge_bps": -99.01,
-          "executable_net_edge_bps": -118.39,
-          "net_profit_usd": null,
-          "depth_usd": 121040.9799,
-          "capital_usd": 20.2101,
-          "days_to_resolution": 35.0814,
-          "annualized_pct": -12.32,
-          "hurdle_met": false,
-          "capital_lock_class": "long",
-          "resolution_at_by_venue": {
-            "kalshi": null,
-            "polymarket": "2027-01-01T04:59:00.000Z"
-          },
-          "status": "rejected",
-          "rejection_reason": "non_positive_executable_edge",
-          "gate_failed": 3,
-          "rule_match": "reviewed",
-          "rule_screen": "structural",
-          "rule_review": null,
-          "first_seen_at": "2026-11-27T02:59:04.401Z",
-          "last_seen_at": "2026-11-27T03:01:45.540Z",
-          "open_seconds": 161
+          "rejection_reason": "rule_review_not_equivalent",
+          "gate_failed": 1,
+          "rule_match": "mismatch",
+          "rule_screen": "resolution_time_mismatch",
+          "rule_review": "not_equivalent",
+          "first_seen_at": "2026-12-03T12:08:50.306Z",
+          "last_seen_at": "2026-12-03T12:08:50.306Z",
+          "open_seconds": 0
         }
       ]
     },
@@ -2526,10 +1245,10 @@
       "reason": "resolution_time_mismatch",
       "label": "resolution times differ",
       "gate": 1,
-      "count_24h": 205,
+      "count_24h": 1,
       "examples": [
         {
-          "id": "ea7bad88-a3b7-422f-8170-b923036d62f6",
+          "id": "d935b1c6-dca4-4383-885e-e76f0bc26097",
           "strategy": "cross_venue_yes_no_arb",
           "class": "cross_venue_complement",
           "venues": [
@@ -2544,7 +1263,7 @@
           "net_profit_usd": null,
           "depth_usd": 0,
           "capital_usd": 0,
-          "days_to_resolution": 185.3368,
+          "days_to_resolution": 179.0772,
           "annualized_pct": null,
           "hurdle_met": null,
           "capital_lock_class": "long",
@@ -2558,51 +1277,110 @@
           "rule_match": "mismatch",
           "rule_screen": "resolution_time_mismatch",
           "rule_review": "pending",
-          "first_seen_at": "2026-11-26T10:02:55.747Z",
-          "last_seen_at": "2026-11-27T05:55:00.264Z",
-          "open_seconds": 71524
+          "first_seen_at": "2026-12-03T12:08:50.306Z",
+          "last_seen_at": "2026-12-03T12:08:50.306Z",
+          "open_seconds": 0
         }
       ]
     },
     {
-      "reason": "below_min_net_edge",
-      "label": "net edge below the configured floor",
+      "reason": "non_positive_executable_edge",
+      "label": "edge gone at executable prices",
       "gate": 3,
-      "count_24h": 205,
+      "count_24h": 1,
       "examples": [
         {
-          "id": "208d924d-2a8f-4529-a800-a629348672ef",
+          "id": "be624c21-e5bc-4851-933b-3667f8d037fb",
           "strategy": "cross_venue_yes_no_arb",
           "class": "cross_venue_complement",
           "venues": [
             "kalshi",
             "polymarket"
           ],
-          "title": "Will J.B. Pritzker win the 2028 Democratic presidential nomination?",
-          "market_ref": "will-jb-pritzker-win-the-2028-democratic-presidential-nomination-288",
+          "title": "Will Trump recognize Somaliland before 2027?",
+          "market_ref": "will-trump-recognize-somaliland-before-2027",
           "legs": [],
-          "gross_edge_bps": 70,
-          "executable_net_edge_bps": 46,
+          "gross_edge_bps": -60,
+          "executable_net_edge_bps": -84,
           "net_profit_usd": null,
           "depth_usd": 0,
           "capital_usd": 0,
-          "days_to_resolution": 711.3785,
+          "days_to_resolution": 29.1189,
           "annualized_pct": null,
           "hurdle_met": null,
+          "capital_lock_class": "long",
+          "resolution_at_by_venue": {
+            "kalshi": "2027-01-01T15:00:00.000Z",
+            "polymarket": "2027-01-01T04:59:00.000Z"
+          },
+          "status": "rejected",
+          "rejection_reason": "non_positive_executable_edge",
+          "gate_failed": 3,
+          "rule_match": "unverified",
+          "rule_screen": "passed",
+          "rule_review": "pending",
+          "first_seen_at": "2026-12-03T12:08:50.306Z",
+          "last_seen_at": "2026-12-03T12:08:50.306Z",
+          "open_seconds": 0
+        }
+      ]
+    },
+    {
+      "reason": "below_annualized_hurdle",
+      "label": "annualised net return below the hurdle rate",
+      "gate": 4,
+      "count_24h": 1,
+      "examples": [
+        {
+          "id": "506b75be-1b95-4da0-9102-7a8b83cccfef",
+          "strategy": "cross_venue_yes_no_arb",
+          "class": "cross_venue_complement",
+          "venues": [
+            "polymarket",
+            "kalshi"
+          ],
+          "title": "Will J.B. Pritzker win the 2028 Democratic presidential nomination?",
+          "market_ref": "will-jb-pritzker-win-the-2028-democratic-presidential-nomination-288",
+          "legs": [
+            {
+              "venue": "polymarket",
+              "side": "YES",
+              "price": 0.018366,
+              "size_usd": 551.6474,
+              "role": "taker",
+              "fee_usd": 21.6606
+            },
+            {
+              "venue": "kalshi",
+              "side": "NO",
+              "price": 0.975,
+              "size_usd": 29285.4315,
+              "role": "taker",
+              "fee_usd": 51.25
+            }
+          ],
+          "gross_edge_bps": 66.78,
+          "executable_net_edge_bps": 42.35,
+          "net_profit_usd": 126.35,
+          "depth_usd": 29796.0493,
+          "capital_usd": 29837.0789,
+          "days_to_resolution": 705.1196,
+          "annualized_pct": 0.22,
+          "hurdle_met": false,
           "capital_lock_class": "long",
           "resolution_at_by_venue": {
             "kalshi": "2028-11-07T15:00:00.000Z",
             "polymarket": "2028-11-07T00:00:00.000Z"
           },
           "status": "rejected",
-          "rejection_reason": "below_min_net_edge",
-          "gate_failed": 3,
+          "rejection_reason": "below_annualized_hurdle",
+          "gate_failed": 4,
           "rule_match": "unverified",
           "rule_screen": "passed",
           "rule_review": "pending",
-          "first_seen_at": "2026-11-26T10:02:55.747Z",
-          "last_seen_at": "2026-11-27T05:55:00.264Z",
-          "open_seconds": 71524
+          "first_seen_at": "2026-12-03T12:08:50.306Z",
+          "last_seen_at": "2026-12-03T12:08:50.306Z",
+          "open_seconds": 0
         }
       ]
     }
@@ -2647,14 +1425,14 @@
       },
       "hedged": false,
       "last": {
-        "gross_cents": 0.7,
-        "net_cents": 0.46,
-        "annualized_pct": 0.19,
-        "executable_size": 23236.79,
-        "status": "no_edge"
+        "gross_cents": 0.8,
+        "net_cents": 0.56,
+        "annualized_pct": 0.22,
+        "executable_size": 30036.34,
+        "status": "rejected"
       },
       "first_seen_at": "2026-09-05T17:23:26.743Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z"
+      "last_seen_at": "2026-12-03T12:08:50.306Z"
     },
     {
       "pair_id": "KXRECOGSOMALI-29-27|will-trump-recognize-somaliland-before-2027",
@@ -2695,14 +1473,14 @@
       },
       "hedged": false,
       "last": {
-        "gross_cents": -1.4,
-        "net_cents": -1.65,
+        "gross_cents": -0.6,
+        "net_cents": -0.84,
         "annualized_pct": 5.38,
         "executable_size": 298.78,
         "status": "no_edge"
       },
       "first_seen_at": "2026-09-05T15:55:38.252Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z"
+      "last_seen_at": "2026-12-03T12:08:50.306Z"
     },
     {
       "pair_id": "KXFRENCHPRES-27-MLEP|will-marine-le-pen-win-the-2027-french-presidential-election",
@@ -2750,28 +1528,28 @@
         "status": "rejected"
       },
       "first_seen_at": "2026-09-05T17:23:26.743Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z"
+      "last_seen_at": "2026-12-03T12:08:50.306Z"
     },
     {
-      "pair_id": "KXMVECROSSCATEGORY-S20263CUZGX2GLM67HZDK-UI2DFWWIG|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
+      "pair_id": "KXMVECROSSCATEGORY-S20265HNOJ7HYQMWTAZ6G-YNT5YKUK3|us-agrees-to-a-new-trade-deal-with-south-africa-before-2027",
+      "title": "U.S. agrees to a new trade deal with \"South Africa\" before 2027?",
+      "category": "finance",
       "source": "discovery",
       "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S20263CUZGX2GLM67HZDK-UI2DFWWIG",
-        "title": "yes New Mexico,yes South Alabama,yes Florida,yes Wisconsin,yes North Dakota St.,yes Texas,yes Utah,yes Over 24.5 points,yes Over 39.5 points,yes Over 40.5 points,yes Over 22.5 points",
+        "ticker": "KXMVECROSSCATEGORY-S20265HNOJ7HYQMWTAZ6G-YNT5YKUK3",
+        "title": "yes Nepal,yes Namibia,yes South Africa,yes United Arab Emirates,yes Bahrain",
         "resolution_at": null,
         "rules_excerpt": null
       },
       "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
+        "slug": "us-agrees-to-a-new-trade-deal-with-south-africa-before-2027",
+        "question": "U.S. agrees to a new trade deal with \"South Africa\" before 2027?",
         "resolution_at": "2027-01-01T04:59:00.000Z",
         "rules_excerpt": null
       },
       "resolution_gap_days": null,
       "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
+      "rule_screen_detail": "shared=south,africa,us;anchors=south,africa,us;resolution=weak_shared_resolution_terms",
       "rule_review": "none",
       "review": null,
       "hedged": false,
@@ -2782,29 +1560,29 @@
         "executable_size": null,
         "status": "rejected"
       },
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z"
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z"
     },
     {
-      "pair_id": "KXMVECROSSCATEGORY-S2026BM3IRA2LWAWWOEQZ-3CSAFYNFF|will-drake-release-a-new-song-in-2026",
-      "title": "Will Drake release a new song in 2026?",
-      "category": "culture",
+      "pair_id": "KXMVECROSSCATEGORY-S2026BZAJ2BUPHGAFIOOP-DCZ6ISQUV|will-marco-rubio-win-the-2028-us-presidential-election",
+      "title": "Will Marco Rubio win the 2028 US Presidential Election?",
+      "category": "politics",
       "source": "discovery",
       "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026BM3IRA2LWAWWOEQZ-3CSAFYNFF",
-        "title": "yes Mason Rudolph: 100+,yes Jacoby Brissett: 200+,yes Courtland Sutton: 10+,yes Evan Engram: 10+,yes Drake London: 30+,yes Zay Flowers: 40+,yes Nico Collins: 30+,yes Ashton Jeanty: 20+,yes Isaiah Likely: 30+,yes Chase Brown: 9+,yes Jaylen Warren: 40+,yes Zach Charbonnet: 30+,no Minnesota wins by over 17.5 points,no Houston wins by over 23.5 points,no New York J wins by over 20.5 points,yes Denver over 10.5 points,yes Pittsburgh over 7.5 points",
+        "ticker": "KXMVECROSSCATEGORY-S2026BZAJ2BUPHGAFIOOP-DCZ6ISQUV",
+        "title": "no Rubio Nu,no Sheffield United wins by more than 2.5 goals,yes Tottenham,yes Al-Taawoun,yes Al Hilal,yes Al-Shabab,no Aston Villa,yes Bayern Munich,yes Roma,no Sabah Masazir,yes Atletico,no Real Betis,yes Over 1.5 goals scored",
         "resolution_at": null,
         "rules_excerpt": null
       },
       "polymarket": {
-        "slug": "will-drake-release-a-new-song-in-2026",
-        "question": "Will Drake release a new song in 2026?",
-        "resolution_at": "2026-12-31T00:00:00.000Z",
+        "slug": "will-marco-rubio-win-the-2028-us-presidential-election",
+        "question": "Will Marco Rubio win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-08T04:59:00.000Z",
         "rules_excerpt": null
       },
       "resolution_gap_days": null,
       "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=drake,new;anchors=drake,new",
+      "rule_screen_detail": "shared=rubio,us,win;anchors=rubio,us",
       "rule_review": "none",
       "review": null,
       "hedged": false,
@@ -2815,29 +1593,29 @@
         "executable_size": null,
         "status": "rejected"
       },
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z"
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z"
     },
     {
-      "pair_id": "KXMVECROSSCATEGORY-S2026FO2H7UBTIVN2F7J4-KSROTN242|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
+      "pair_id": "KXMVECROSSCATEGORY-S2026BZAJ2BUPHGAFIOOP-DCZ6ISQUV|will-person-al-win-the-2028-us-presidential-election",
+      "title": "Will Person AL win the 2028 US Presidential Election?",
+      "category": "politics",
       "source": "discovery",
       "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026FO2H7UBTIVN2F7J4-KSROTN242",
-        "title": "yes Buffalo,yes Florida,yes Ole Miss,yes North Dakota St.,yes Memphis,yes Texas,yes Utah,yes Texas Tech,yes Missouri,yes UAB,yes Butler,yes Youngstown St.,yes South Dakota,yes UCLA,yes St. John's,yes Vanderbilt,yes Virginia,yes Mason Rudolph: 100+,yes Jaylen Waddle: 15+,yes Jaylen Warren: 30+",
+        "ticker": "KXMVECROSSCATEGORY-S2026BZAJ2BUPHGAFIOOP-DCZ6ISQUV",
+        "title": "no Rubio Nu,no Sheffield United wins by more than 2.5 goals,yes Tottenham,yes Al-Taawoun,yes Al Hilal,yes Al-Shabab,no Aston Villa,yes Bayern Munich,yes Roma,no Sabah Masazir,yes Atletico,no Real Betis,yes Over 1.5 goals scored",
         "resolution_at": null,
         "rules_excerpt": null
       },
       "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
+        "slug": "will-person-al-win-the-2028-us-presidential-election",
+        "question": "Will Person AL win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-07T00:00:00.000Z",
         "rules_excerpt": null
       },
       "resolution_gap_days": null,
       "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=north,south;anchors=north,south",
+      "rule_screen_detail": "shared=us,win,al;anchors=us,al",
       "rule_review": "none",
       "review": null,
       "hedged": false,
@@ -2848,83 +1626,17 @@
         "executable_size": null,
         "status": "rejected"
       },
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z"
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z"
     },
     {
-      "pair_id": "KXMVECROSSCATEGORY-S2026FUB36C6NRZKLXCX4-55SLESCTZ|will-north-korea-invade-south-korea-before-2027",
+      "pair_id": "KXMVECROSSCATEGORY-S2026DS6M4VIBW5X7AYKN-HJBQDUMCZ|will-north-korea-invade-south-korea-before-2027",
       "title": "Will North Korea invade South Korea before 2027?",
       "category": "other",
       "source": "discovery",
       "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026FUB36C6NRZKLXCX4-55SLESCTZ",
-        "title": "yes Miami,yes Ole Miss,yes North Dakota St.,yes Texas,yes Utah,yes Arizona,yes Alabama,yes Houston,yes Miami (FL),yes Boise St.,yes James Madison,yes BYU,yes Wake Forest,yes Georgia,yes Iowa St.,yes Oklahoma St.,yes Northern Arizona,yes LSU,yes Ohio St.,yes Notre Dame,yes Oklahoma,yes Oregon St.,yes Penn St.,yes Indiana,yes South Carolina,yes San Diego St.,yes SMU,yes Tennessee,yes Tulane,yes Texas St.,yes North Texas,yes Colorado,yes UCLA,yes Virginia Tech,yes Oregon,yes Jacksonville",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=north,south;anchors=north,south",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026GHGPJCHXOJDC2XWX-7KNCNYYXG|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026GHGPJCHXOJDC2XWX-7KNCNYYXG",
-        "title": "yes South Alabama,yes Buffalo,yes Florida,yes Ole Miss,yes Iowa,yes Texas,yes Tulsa,yes Toledo,yes Lehigh,yes Miami (FL),yes Georgia Southern,yes Ohio St.,yes Navy,yes North Carolina,yes Notre Dame",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026PON243A2YFQN4RBF-OXC6JQEFF|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026PON243A2YFQN4RBF-OXC6JQEFF",
-        "title": "yes Lehigh,yes Miami (FL),yes James Madison,yes Central Michigan,yes Tennessee Tech,yes Harvard,yes North Dakota,yes Liberty,yes LSU,yes Georgia Southern,yes Ohio St.,yes Navy,yes North Carolina,yes Notre Dame,yes South Carolina,yes Florida International,yes Louisiana",
+        "ticker": "KXMVECROSSCATEGORY-S2026DS6M4VIBW5X7AYKN-HJBQDUMCZ",
+        "title": "yes Miami,yes Liberty,yes New Mexico,yes Boise St.,yes Utah,yes Montana St.,yes Indiana,yes Georgia,yes Toledo,yes North Dakota,yes UTSA,yes Miami (FL),yes South Dakota St.,yes Los Angeles R,yes Buffalo,yes Minnesota,yes Cincinnati,yes Detroit,yes Green Bay,yes Chicago,yes Tampa Bay,yes Philadelphia,yes San Francisco,yes Washington,yes Seattle",
         "resolution_at": null,
         "rules_excerpt": null
       },
@@ -2947,29 +1659,29 @@
         "executable_size": null,
         "status": "rejected"
       },
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z"
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z"
     },
     {
-      "pair_id": "KXMVECROSSCATEGORY-S2026TYUMH6XRRHMKRBOA-225DJXMS5|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
+      "pair_id": "KXMVECROSSCATEGORY-S2026QCKPIFBATNJ4V2R7-KD3TDCBLA|us-agrees-to-a-new-trade-deal-with-south-africa-before-2027",
+      "title": "U.S. agrees to a new trade deal with \"South Africa\" before 2027?",
+      "category": "finance",
       "source": "discovery",
       "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026TYUMH6XRRHMKRBOA-225DJXMS5",
-        "title": "yes New Mexico wins by over 6.5 points,no South Alabama wins by over 3.5 points,no Buffalo wins by over 7.5 points,yes Florida wins by over 6.5 points,no Wisconsin wins by over 9.5 points,yes Ole Miss wins by over 18.5 points,yes North Dakota St. wins by over 7.5 points,no Iowa wins by over 3.5 points,no Memphis wins by over 17.5 points,yes Texas wins by over 10.5 points,yes Tulsa wins by over 1.5 points,no Toledo wins by over 3.5 points,no Utah wins by over 24.5 points",
+        "ticker": "KXMVECROSSCATEGORY-S2026QCKPIFBATNJ4V2R7-KD3TDCBLA",
+        "title": "yes Nepal,yes Namibia,yes South Africa,yes United Arab Emirates,yes Nepal A",
         "resolution_at": null,
         "rules_excerpt": null
       },
       "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
+        "slug": "us-agrees-to-a-new-trade-deal-with-south-africa-before-2027",
+        "question": "U.S. agrees to a new trade deal with \"South Africa\" before 2027?",
         "resolution_at": "2027-01-01T04:59:00.000Z",
         "rules_excerpt": null
       },
       "resolution_gap_days": null,
       "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
+      "rule_screen_detail": "shared=south,africa,us;anchors=south,africa,us;resolution=weak_shared_resolution_terms",
       "rule_review": "none",
       "review": null,
       "hedged": false,
@@ -2980,17 +1692,149 @@
         "executable_size": null,
         "status": "rejected"
       },
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z"
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z"
     },
     {
-      "pair_id": "KXMVECROSSCATEGORY-S2026URMUR25POU3IRJAL-N67KIOHQM|will-north-korea-invade-south-korea-before-2027",
+      "pair_id": "KXMVECROSSCATEGORY-S2026VNIYRO4M62UOO2UZ-T3BUQRYDH|will-party-a-win-the-2028-us-presidential-election",
+      "title": "Will Party A win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S2026VNIYRO4M62UOO2UZ-T3BUQRYDH",
+        "title": "yes Leeds United,yes Manchester United,no Toulouse wins by more than 1.5 goals,yes Over 0.5 goals scored",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-party-a-win-the-2028-us-presidential-election",
+        "question": "Will Party A win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-07T00:00:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=us,win;anchors=us;resolution=weak_shared_resolution_terms",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S2026VNIYRO4M62UOO2UZ-T3BUQRYDH|will-party-b-win-the-2028-us-presidential-election",
+      "title": "Will Party B win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S2026VNIYRO4M62UOO2UZ-T3BUQRYDH",
+        "title": "yes Leeds United,yes Manchester United,no Toulouse wins by more than 1.5 goals,yes Over 0.5 goals scored",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-party-b-win-the-2028-us-presidential-election",
+        "question": "Will Party B win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-07T00:00:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=us,win;anchors=us;resolution=weak_shared_resolution_terms",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S2026VNIYRO4M62UOO2UZ-T3BUQRYDH|will-party-c-win-the-2028-us-presidential-election",
+      "title": "Will Party C win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S2026VNIYRO4M62UOO2UZ-T3BUQRYDH",
+        "title": "yes Leeds United,yes Manchester United,no Toulouse wins by more than 1.5 goals,yes Over 0.5 goals scored",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-party-c-win-the-2028-us-presidential-election",
+        "question": "Will Party C win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-07T00:00:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=us,win;anchors=us;resolution=weak_shared_resolution_terms",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S2026VNIYRO4M62UOO2UZ-T3BUQRYDH|will-party-d-win-the-2028-us-presidential-election",
+      "title": "Will Party D win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S2026VNIYRO4M62UOO2UZ-T3BUQRYDH",
+        "title": "yes Leeds United,yes Manchester United,no Toulouse wins by more than 1.5 goals,yes Over 0.5 goals scored",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-party-d-win-the-2028-us-presidential-election",
+        "question": "Will Party D win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-07T00:00:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=us,win;anchors=us;resolution=weak_shared_resolution_terms",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S2026W7IHT6QVLJYB74UW-AUHHBT2XN|will-north-korea-invade-south-korea-before-2027",
       "title": "Will North Korea invade South Korea before 2027?",
       "category": "other",
       "source": "discovery",
       "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026URMUR25POU3IRJAL-N67KIOHQM",
-        "title": "yes Florida,yes Ole Miss,yes North Dakota St.,yes Memphis,yes Texas,yes Utah,yes Army,yes Alabama,yes Boise St.,yes James Madison,yes BYU,yes Wake Forest,yes Northwestern,yes Montana,yes Kentucky,yes LSU,yes Michigan,yes Notre Dame,yes South Carolina,yes SMU",
+        "ticker": "KXMVECROSSCATEGORY-S2026W7IHT6QVLJYB74UW-AUHHBT2XN",
+        "title": "yes Liberty,yes Georgia Southern,yes New Mexico,yes Boise St.,yes Utah,yes Montana St.,yes Indiana,yes Stephen F. Austin,yes Tarleton St.,yes Texas,yes Toledo,yes North Dakota,yes Miami (FL),yes South Dakota St.",
         "resolution_at": null,
         "rules_excerpt": null
       },
@@ -3013,74 +1857,8 @@
         "executable_size": null,
         "status": "rejected"
       },
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026VMYD4NKVSWOARI5P-BPSNJU56J|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026VMYD4NKVSWOARI5P-BPSNJU56J",
-        "title": "yes Buffalo,no South Alabama wins by over 20.5 points,yes Ole Miss wins by over 6.5 points,no North Dakota St. wins by over 24.5 points,no Iowa wins by over 20.5 points,yes Memphis wins by over 6.5 points,no Tulsa wins by over 16.5 points,no Toledo wins by over 16.5 points,yes New Mexico over 9.5 points,yes Florida over 13.5 points,yes Florida St. over 13.5 points",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026XJQAKUG7GRXYLWYN-WX2T5LGU4|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026XJQAKUG7GRXYLWYN-WX2T5LGU4",
-        "title": "yes South Alabama,yes Buffalo,yes Florida,yes Ole Miss,yes Iowa,yes Memphis,yes Texas,yes Tulsa,yes Toledo,yes Lehigh,yes Miami (FL),yes Georgia Southern,yes Ohio St.,yes Navy,yes North Carolina,yes Notre Dame",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:55:00.264Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z"
+      "first_seen_at": "2026-12-03T12:08:50.306Z",
+      "last_seen_at": "2026-12-03T12:08:50.306Z"
     },
     {
       "pair_id": "KXPRESPERSON-28-DTRU|will-donald-trump-win-the-2028-us-presidential-election",
@@ -3128,7 +1906,7 @@
         "status": "rejected"
       },
       "first_seen_at": "2026-09-05T17:23:26.743Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z"
+      "last_seen_at": "2026-12-03T12:08:50.306Z"
     },
     {
       "pair_id": "KXPRESPERSON-28-MRUB|will-marco-rubio-win-the-2028-us-presidential-election",
@@ -3176,1492 +1954,7 @@
         "status": "rejected"
       },
       "first_seen_at": "2026-09-05T17:23:26.743Z",
-      "last_seen_at": "2026-11-27T05:55:00.264Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S20267HPUBPE67IWZ44TF-VWPYZFGK4|will-person-al-win-the-2028-us-presidential-election",
-      "title": "Will Person AL win the 2028 US Presidential Election?",
-      "category": "politics",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S20267HPUBPE67IWZ44TF-VWPYZFGK4",
-        "title": "yes Liverpool,no Tie,yes Leeds United,no Tie,yes Liverpool,no Fulham,no Elche,yes Real Madrid,yes Barcelona,yes PSG,no Al-Fayha,yes Inter,yes Roma",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-person-al-win-the-2028-us-presidential-election",
-        "question": "Will Person AL win the 2028 US Presidential Election?",
-        "resolution_at": "2028-11-07T00:00:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=us,al;anchors=us,al",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026AMQCUTRCO24Z26TE-7CEYXZOKA|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026AMQCUTRCO24Z26TE-7CEYXZOKA",
-        "title": "yes Miami (FL),yes James Madison,yes BYU,yes Tennessee Tech,yes Wake Forest,yes North Dakota,yes Liberty,yes LSU,yes Ohio St.,yes North Carolina,yes Florida International,yes South Florida,yes USC,yes Old Dominion",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=north,south;anchors=north,south",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026C7JHJWFCRLDP7UWB-6QQWETNPQ|will-new-zealand-recognize-palestine-before-2027",
-      "title": "Will New Zealand recognize Palestine before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026C7JHJWFCRLDP7UWB-6QQWETNPQ",
-        "title": "yes Gilles Arnaud Bailly,yes Andres Martin,yes Felipe Meligeni Alves,yes Pierluigi Basile,yes Sebastian Gima,yes Vuk Radjenovic,yes Mickael Kaouk,yes Thilo Behrmann,yes Ireland A,yes Pakistan A,yes Al Qadsiah,yes Rizespor,yes New Zealand",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-new-zealand-recognize-palestine-before-2027",
-        "question": "Will New Zealand recognize Palestine before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=new,zealand;anchors=new,zealand",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026FLYJ5PKGG4OPDIPI-IAK3GYA7G|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026FLYJ5PKGG4OPDIPI-IAK3GYA7G",
-        "title": "yes Miami (FL),yes James Madison,yes BYU,yes Tennessee Tech,yes North Dakota,yes Liberty,yes LSU,yes Ohio St.,yes North Carolina,yes Florida International,yes South Florida,yes USC,yes Old Dominion",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=north,south;anchors=north,south",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026GOGDTMDRK4MF4TMZ-XTUFAN2JN|will-person-al-win-the-2028-us-presidential-election",
-      "title": "Will Person AL win the 2028 US Presidential Election?",
-      "category": "politics",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026GOGDTMDRK4MF4TMZ-XTUFAN2JN",
-        "title": "yes Both Teams To Score,yes Both Teams To Score,yes Both Teams To Score,yes Leeds United,yes Liverpool,no Arsenal wins by more than 1.5 goals,no Crystal Palace wins by more than 1.5 goals,yes Atletico,yes Real Betis,yes Barcelona wins by more than 1.5 goals,yes Both Teams To Score,yes PSG wins by more than 1.5 goals,yes Al Qadsiah,yes Inter,yes Lazio,yes Roma",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-person-al-win-the-2028-us-presidential-election",
-        "question": "Will Person AL win the 2028 US Presidential Election?",
-        "resolution_at": "2028-11-07T00:00:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=us,win,al;anchors=us,al",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026HAZGAQXTHCWSGINK-UWMHNVFKS|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026HAZGAQXTHCWSGINK-UWMHNVFKS",
-        "title": "yes South Alabama,yes Ole Miss,yes North Dakota St.,yes Iowa,yes Memphis,yes Texas,yes Tulsa,yes Toledo,yes Utah",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026J5KKEMRXBZGXDKF6-VBEU4T7DC|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026J5KKEMRXBZGXDKF6-VBEU4T7DC",
-        "title": "yes Buffalo,yes Florida,yes Wisconsin,yes Ole Miss,yes North Dakota St.,yes Iowa,yes Memphis,yes Texas,yes UTSA,yes Utah,no Air Force wins by over 7.5 points,no South Alabama wins by over 14.5 points,no Ohio wins by over 14.5 points,yes Denver",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=north,south;anchors=north,south",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026NPEMSNH6ZT7THPNF-FFU7VCHU2|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026NPEMSNH6ZT7THPNF-FFU7VCHU2",
-        "title": "yes New Mexico,yes South Alabama,yes Florida St.,yes Wisconsin,yes North Dakota St.,yes Memphis",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026RPEXJ3P43PP6WNDZ-3A7M67ZPX|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026RPEXJ3P43PP6WNDZ-3A7M67ZPX",
-        "title": "yes South Alabama,yes Ole Miss,yes North Dakota St.,yes Iowa,yes Texas,yes Tulsa,yes Toledo,yes Utah",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026S4YUAUKYC4IVCOX7-MAKHKSL2S|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026S4YUAUKYC4IVCOX7-MAKHKSL2S",
-        "title": "yes Miami (FL),yes James Madison,yes BYU,yes Tennessee Tech,yes Wake Forest,yes North Dakota,yes Liberty,yes LSU,yes Ohio St.,yes North Carolina,yes Florida International,yes South Florida,yes USC,yes Old Dominion,yes Northern Illinois",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=north,south;anchors=north,south",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:49:09.275Z",
-      "last_seen_at": "2026-11-27T05:49:09.275Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026K7G2JUMFYFVYJGFD-ZUSVVSIB2|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026K7G2JUMFYFVYJGFD-ZUSVVSIB2",
-        "title": "yes Baylor,yes Oregon,yes Butler,yes Indiana,yes Boston College,yes South Dakota,yes South Alabama,yes UCLA,yes UMass Lowell,yes Virginia Tech,yes Princeton,yes Vanderbilt,yes Texas,yes Texas A&M,yes Texas St.,yes Georgia,yes Virginia,yes Kansas,yes Illinois,yes North Carolina",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026LKCSRXHEZYSRX5L7-RHUBOXMFG|will-party-a-win-the-2028-us-presidential-election",
-      "title": "Will Party A win the 2028 US Presidential Election?",
-      "category": "politics",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026LKCSRXHEZYSRX5L7-RHUBOXMFG",
-        "title": "yes Chelsea,yes Leeds United,yes Bilbao,yes Real Betis,yes Real Madrid wins by more than 2.5 goals",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-party-a-win-the-2028-us-presidential-election",
-        "question": "Will Party A win the 2028 US Presidential Election?",
-        "resolution_at": "2028-11-07T00:00:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=us,win;anchors=us;resolution=weak_shared_resolution_terms",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026LKCSRXHEZYSRX5L7-RHUBOXMFG|will-party-b-win-the-2028-us-presidential-election",
-      "title": "Will Party B win the 2028 US Presidential Election?",
-      "category": "politics",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026LKCSRXHEZYSRX5L7-RHUBOXMFG",
-        "title": "yes Chelsea,yes Leeds United,yes Bilbao,yes Real Betis,yes Real Madrid wins by more than 2.5 goals",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-party-b-win-the-2028-us-presidential-election",
-        "question": "Will Party B win the 2028 US Presidential Election?",
-        "resolution_at": "2028-11-07T00:00:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=us,win;anchors=us;resolution=weak_shared_resolution_terms",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026LKCSRXHEZYSRX5L7-RHUBOXMFG|will-party-c-win-the-2028-us-presidential-election",
-      "title": "Will Party C win the 2028 US Presidential Election?",
-      "category": "politics",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026LKCSRXHEZYSRX5L7-RHUBOXMFG",
-        "title": "yes Chelsea,yes Leeds United,yes Bilbao,yes Real Betis,yes Real Madrid wins by more than 2.5 goals",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-party-c-win-the-2028-us-presidential-election",
-        "question": "Will Party C win the 2028 US Presidential Election?",
-        "resolution_at": "2028-11-07T00:00:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=us,win;anchors=us;resolution=weak_shared_resolution_terms",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026LKCSRXHEZYSRX5L7-RHUBOXMFG|will-party-d-win-the-2028-us-presidential-election",
-      "title": "Will Party D win the 2028 US Presidential Election?",
-      "category": "politics",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026LKCSRXHEZYSRX5L7-RHUBOXMFG",
-        "title": "yes Chelsea,yes Leeds United,yes Bilbao,yes Real Betis,yes Real Madrid wins by more than 2.5 goals",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-party-d-win-the-2028-us-presidential-election",
-        "question": "Will Party D win the 2028 US Presidential Election?",
-        "resolution_at": "2028-11-07T00:00:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=us,win;anchors=us;resolution=weak_shared_resolution_terms",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026LKCSRXHEZYSRX5L7-RHUBOXMFG|will-party-e-win-the-2028-us-presidential-election",
-      "title": "Will Party E win the 2028 US Presidential Election?",
-      "category": "politics",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026LKCSRXHEZYSRX5L7-RHUBOXMFG",
-        "title": "yes Chelsea,yes Leeds United,yes Bilbao,yes Real Betis,yes Real Madrid wins by more than 2.5 goals",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-party-e-win-the-2028-us-presidential-election",
-        "question": "Will Party E win the 2028 US Presidential Election?",
-        "resolution_at": "2028-11-07T00:00:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=us,win;anchors=us;resolution=weak_shared_resolution_terms",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026LKCSRXHEZYSRX5L7-RHUBOXMFG|will-party-f-win-the-2028-us-presidential-election",
-      "title": "Will Party F win the 2028 US Presidential Election?",
-      "category": "politics",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026LKCSRXHEZYSRX5L7-RHUBOXMFG",
-        "title": "yes Chelsea,yes Leeds United,yes Bilbao,yes Real Betis,yes Real Madrid wins by more than 2.5 goals",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-party-f-win-the-2028-us-presidential-election",
-        "question": "Will Party F win the 2028 US Presidential Election?",
-        "resolution_at": "2028-11-07T00:00:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=us,win;anchors=us;resolution=weak_shared_resolution_terms",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026LKCSRXHEZYSRX5L7-RHUBOXMFG|will-party-g-win-the-2028-us-presidential-election",
-      "title": "Will Party G win the 2028 US Presidential Election?",
-      "category": "politics",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026LKCSRXHEZYSRX5L7-RHUBOXMFG",
-        "title": "yes Chelsea,yes Leeds United,yes Bilbao,yes Real Betis,yes Real Madrid wins by more than 2.5 goals",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-party-g-win-the-2028-us-presidential-election",
-        "question": "Will Party G win the 2028 US Presidential Election?",
-        "resolution_at": "2028-11-07T00:00:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=us,win;anchors=us;resolution=weak_shared_resolution_terms",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026NTLT5GYRUURBC3ZP-IO2YJNC4J|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026NTLT5GYRUURBC3ZP-IO2YJNC4J",
-        "title": "yes Florida,yes North Dakota St.,no New Mexico wins by over 6.5 points,no South Alabama wins by over 3.5 points,yes Buffalo wins by over 7.5 points,no Wisconsin wins by over 9.5 points,no Ole Miss wins by over 18.5 points,no Texas wins by over 10.5 points,yes Tulsa wins by over 1.5 points,yes Toledo wins by over 3.5 points",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=north,south;anchors=north,south",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026UGOSZZUVXGICR5P5-5KQQWS4PX|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026UGOSZZUVXGICR5P5-5KQQWS4PX",
-        "title": "yes Florida,yes North Dakota St.,no New Mexico wins by over 6.5 points,no South Alabama wins by over 3.5 points,yes Buffalo wins by over 7.5 points,no Ole Miss wins by over 18.5 points,no Texas wins by over 10.5 points,yes Tulsa wins by over 1.5 points,yes Toledo wins by over 3.5 points",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=north,south;anchors=north,south",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:43:17.393Z",
-      "last_seen_at": "2026-11-27T05:43:17.393Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S20263CXTT4WZIOHSDNKA-AGH4LJJLV|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S20263CXTT4WZIOHSDNKA-AGH4LJJLV",
-        "title": "yes New Mexico,yes South Alabama,yes Buffalo,yes Florida,yes Ole Miss,yes North Dakota St.,yes Iowa,yes Memphis,yes UTSA,yes Toledo,yes Jaylen Warren: 1+",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026FCD26K4MBRKOLHHE-IFKFWE6TF|will-new-zealand-recognize-palestine-before-2027",
-      "title": "Will New Zealand recognize Palestine before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026FCD26K4MBRKOLHHE-IFKFWE6TF",
-        "title": "yes Gilles Arnaud Bailly,yes Diego Dedura,yes Felipe Meligeni Alves,yes Karen Chukhadzhian,yes Labinot Xhoxhaj,yes Gleb Bakshi,yes Arbnor Jashari,yes Agit Kabayel,yes Gradus Kraus,yes Simon Zachenhuber,yes Kenshiro Teraji,yes Gonzaga,yes Texas Tech,yes Butler,yes New Jersey,yes Ireland A,yes $73 or above,yes New Zealand,yes $0.95991 or above",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-new-zealand-recognize-palestine-before-2027",
-        "question": "Will New Zealand recognize Palestine before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=new,zealand;anchors=new,zealand",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026GQV7GDDXWMGNZ2IS-QK5YIN6GI|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026GQV7GDDXWMGNZ2IS-QK5YIN6GI",
-        "title": "yes New Mexico,yes Buffalo,yes Florida,yes Ole Miss,yes North Dakota St.,yes Iowa,yes Texas,yes Toledo,yes Central Michigan,yes LSU,yes South Carolina,yes SMU",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=north,south;anchors=north,south",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026H2SCFOVV4SMDQUCV-E3Q24S3KV|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026H2SCFOVV4SMDQUCV-E3Q24S3KV",
-        "title": "yes New Mexico,yes South Alabama,yes Buffalo,yes Florida,yes Wisconsin,yes Ole Miss,yes North Dakota St.,yes Iowa,yes Memphis,yes Texas,yes Toledo,yes Utah,no Tulsa wins by over 7.5 points,yes Vermont,yes Virginia,yes Over 145.5 points,yes Over 128.5 points,yes Over 128.5 points,yes Over 142.5 points,yes Over 133.5 points",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026J54STZMIIFGXG25C-32QWJZVP6|will-person-al-win-the-2028-us-presidential-election",
-      "title": "Will Person AL win the 2028 US Presidential Election?",
-      "category": "politics",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026J54STZMIIFGXG25C-32QWJZVP6",
-        "title": "yes Bremen,yes Over 1.5 goals scored,yes Aston Villa,yes Leeds United,no Over 3.5 goals scored,yes Over 2.5 goals scored,yes Atletico,yes Real Madrid,yes Over 2.5 goals scored,yes Over 1.5 goals scored,yes Over 2.5 goals scored,yes Al Qadsiah,yes Over 2.5 goals scored,yes Bologna",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-person-al-win-the-2028-us-presidential-election",
-        "question": "Will Person AL win the 2028 US Presidential Election?",
-        "resolution_at": "2028-11-07T00:00:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=us,al;anchors=us,al",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026PAWYM6PHRJ5XEEL3-NVBZZCFDS|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026PAWYM6PHRJ5XEEL3-NVBZZCFDS",
-        "title": "no Old Dominion wins by over 6.5 points,yes New Mexico over 13.5 points,yes South Alabama over 16.5 points,yes Akron over 6.5 points,yes Florida St. over 16.5 points,yes Minnesota over 6.5 points,yes Mississippi St. over 13.5 points,yes North Dakota St. over 19.5 points,yes Nebraska over 13.5 points,yes Temple over 13.5 points,yes Texas A&M over 6.5 points,yes UTSA over 13.5 points,yes Ohio over 6.5 points,yes West Virginia over 13.5 points,yes Boston College over 2.5 points,yes Wyoming over 13.5 points,yes Illinois over 13.5 points,yes Missouri St. over 6.5 points,yes Kentucky over 13.5 points,yes Louisiana Tech over 19.5 points,yes Michigan over 2.5 points,yes Charlotte over 13.5 points,yes NC St. over 13.5 points,yes Syracuse over 6.5 points,yes Georgia St. over 13.5 points,yes Over 47.5 points",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026UKZIFAY5XPGE6TFH-GWL5PRKZM|will-new-zealand-recognize-palestine-before-2027",
-      "title": "Will New Zealand recognize Palestine before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026UKZIFAY5XPGE6TFH-GWL5PRKZM",
-        "title": "yes Thomas Faurel,yes Karen Chukhadzhian,yes Slawa Spomer,yes Heroic,yes PARIVISION,yes Sebastian Gima,yes Vuk Radjenovic,yes Thilo Behrmann,yes Jensi Dipakbhai Kanabar,yes Gonzaga,yes Texas Tech,yes Pittsburgh,yes Atlanta,yes Houston,yes New Orleans,yes Seattle,yes Arizona,yes New Jersey,yes Boston,yes Al Qadsiah,yes New Zealand",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-new-zealand-recognize-palestine-before-2027",
-        "question": "Will New Zealand recognize Palestine before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=new,zealand;anchors=new,zealand",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026UMLT5QXCM3CB5XQV-S2FZTHQBY|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026UMLT5QXCM3CB5XQV-S2FZTHQBY",
-        "title": "yes South Alabama,yes Buffalo,yes Florida,yes Ole Miss,yes North Dakota St.,yes Iowa,yes Memphis,yes Toledo,yes Denver,yes Bo Nix: 175+,yes Jonah Coleman: 40+",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026UMZ2QC3CC7NSODNK-JQFJIQL5Y|will-new-zealand-recognize-palestine-before-2027",
-      "title": "Will New Zealand recognize Palestine before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026UMZ2QC3CC7NSODNK-JQFJIQL5Y",
-        "title": "yes Thomas Faurel,yes Karen Chukhadzhian,yes Slawa Spomer,yes Heroic,yes PARIVISION,yes Sebastian Gima,yes Vuk Radjenovic,yes Thilo Behrmann,yes Jensi Dipakbhai Kanabar,yes Gonzaga,yes Texas Tech,yes Pittsburgh,yes Atlanta,yes Houston,yes New Orleans,yes Arizona,yes New Jersey,yes Boston,yes Al Qadsiah,yes New Zealand",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-new-zealand-recognize-palestine-before-2027",
-        "question": "Will New Zealand recognize Palestine before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=new,zealand;anchors=new,zealand",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026XE2F66BDJ76CWYQS-N6Q5ZFGAU|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026XE2F66BDJ76CWYQS-N6Q5ZFGAU",
-        "title": "yes New Mexico,yes South Alabama,yes Buffalo,yes Florida,yes Ole Miss,yes North Dakota St.,yes Iowa,yes Memphis,yes Toledo,yes Denver,yes Bo Nix: 175+,yes Jonah Coleman: 40+",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:37:21.096Z",
-      "last_seen_at": "2026-11-27T05:37:21.096Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S202654JXPYFHUCCW2G7H-BRVSO25FE|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S202654JXPYFHUCCW2G7H-BRVSO25FE",
-        "title": "yes New Mexico,yes South Alabama,yes Buffalo,yes Florida,yes Wisconsin,yes Ole Miss,yes North Dakota St.,yes Iowa,yes Memphis,yes Texas,yes Toledo,yes Lehigh,yes UConn,yes Harvard,yes Ohio St.,yes Navy",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:31:16.018Z",
-      "last_seen_at": "2026-11-27T05:31:16.018Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026FADV36HN2DLG7Q5B-DBCVLN4XA|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026FADV36HN2DLG7Q5B-DBCVLN4XA",
-        "title": "yes New Mexico,yes South Alabama,yes Buffalo,yes North Dakota St.,yes Toledo",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:31:16.018Z",
-      "last_seen_at": "2026-11-27T05:31:16.018Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026FHSYTP4OLXAGCW7S-UPCYVVOLX|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026FHSYTP4OLXAGCW7S-UPCYVVOLX",
-        "title": "yes Buffalo,yes Ole Miss,yes North Dakota St.,yes Memphis,yes Texas,yes Utah,yes Duke,yes Oregon,yes Air Force over 2.5 points,yes New Mexico over 9.5 points,yes South Alabama over 9.5 points,yes Tulsa over 9.5 points,yes UTSA over 9.5 points,yes Ohio over 6.5 points,yes Denver,yes Bo Nix: 1+,yes Bo Nix: 150+",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=north,south;anchors=north,south",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:31:16.018Z",
-      "last_seen_at": "2026-11-27T05:31:16.018Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026I4U5BKIE4E7B37NP-CYPQEP6H2|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026I4U5BKIE4E7B37NP-CYPQEP6H2",
-        "title": "yes Buffalo,yes Florida,yes Ole Miss,yes North Dakota St.,yes Memphis,yes Texas,yes Utah,no New Mexico wins by over 14.5 points,no South Alabama wins by over 7.5 points,no Wisconsin wins by over 16.5 points,no Iowa wins by over 6.5 points,no Tulsa wins by over 7.5 points,no Toledo wins by over 10.5 points,yes New Mexico over 13.5 points,yes Florida over 23.5 points,yes Ole Miss over 20.5 points,yes Iowa over 13.5 points,yes Texas over 20.5 points",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=north,south;anchors=north,south",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:31:16.018Z",
-      "last_seen_at": "2026-11-27T05:31:16.018Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026J6DNEOWMUMLI7VZR-C5PRSQXWC|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026J6DNEOWMUMLI7VZR-C5PRSQXWC",
-        "title": "yes New Mexico,yes South Alabama,yes Florida,yes Wisconsin,yes North Dakota St.,yes Iowa,yes Memphis,yes Texas,yes Toledo",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:31:16.018Z",
-      "last_seen_at": "2026-11-27T05:31:16.018Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026J6DNEOWMUMLI7VZR-WOMPSXQRF|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026J6DNEOWMUMLI7VZR-WOMPSXQRF",
-        "title": "yes New Mexico,yes South Alabama,yes Florida,yes Wisconsin,yes North Dakota St.,yes Iowa,yes Memphis,yes Texas,yes Ohio",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:31:16.018Z",
-      "last_seen_at": "2026-11-27T05:31:16.018Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026JVR34RLXRRS2U7H6-IZBHMWQ2B|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026JVR34RLXRRS2U7H6-IZBHMWQ2B",
-        "title": "yes New Mexico,yes South Alabama,yes Florida,yes Wisconsin,yes North Dakota St.,yes Iowa,yes Memphis,yes Texas",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:31:16.018Z",
-      "last_seen_at": "2026-11-27T05:31:16.018Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026KY6ZORUF5UHEFEX7-TEY6S53SW|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026KY6ZORUF5UHEFEX7-TEY6S53SW",
-        "title": "yes New Mexico over 13.5 points,yes South Alabama over 16.5 points,yes Akron over 6.5 points,yes Florida St. over 16.5 points,yes Minnesota over 6.5 points,yes Mississippi St. over 13.5 points,yes North Dakota St. over 19.5 points,yes Nebraska over 13.5 points,yes Temple over 13.5 points,yes Texas A&M over 6.5 points,yes UTSA over 13.5 points,yes Ohio over 6.5 points,yes West Virginia over 13.5 points,yes Louisiana Tech over 13.5 points",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:31:16.018Z",
-      "last_seen_at": "2026-11-27T05:31:16.018Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026REKQ6VISGB3YAIE7-JZ2JNKPRJ|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026REKQ6VISGB3YAIE7-JZ2JNKPRJ",
-        "title": "yes New Mexico,yes South Alabama,yes Florida,yes Wisconsin,yes Ole Miss,yes North Dakota St.,yes Iowa,yes Memphis,yes Texas,yes UTSA,yes Toledo,yes St. John's,yes Memphis,yes Virginia",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:31:16.018Z",
-      "last_seen_at": "2026-11-27T05:31:16.018Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026XFFJ6MT74ILE3CDD-Q7WVURRY3|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026XFFJ6MT74ILE3CDD-Q7WVURRY3",
-        "title": "yes New Mexico,yes South Alabama,yes Florida,yes Wisconsin,yes North Dakota St.,yes Iowa,yes Memphis,yes Texas,yes Utah",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:31:16.018Z",
-      "last_seen_at": "2026-11-27T05:31:16.018Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S20262FN25PC3QLTVGDYC-A2UX7N753|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S20262FN25PC3QLTVGDYC-A2UX7N753",
-        "title": "yes New Mexico,yes South Alabama,yes Buffalo,yes Florida,yes Wisconsin,yes Ole Miss,yes North Dakota St.,yes Iowa,yes Memphis,yes Texas,yes UTSA,yes Toledo,yes Utah,yes Lehigh,yes Miami (FL),yes Central Michigan,yes UConn,yes East Carolina,yes Harvard,yes North Dakota,yes Northwestern,yes Kennesaw St.,yes Louisville,yes LSU,yes Georgia Southern,yes Ohio St.,yes Marshall,yes Navy,yes North Carolina,yes Notre Dame,yes Old Dominion",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:25:14.842Z",
-      "last_seen_at": "2026-11-27T05:25:14.842Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026DOO6CPHLHLNORQAK-R6SYADRIX|will-person-al-win-the-2028-us-presidential-election",
-      "title": "Will Person AL win the 2028 US Presidential Election?",
-      "category": "politics",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026DOO6CPHLHLNORQAK-R6SYADRIX",
-        "title": "yes Bayern Munich,yes Birmingham,no Tie,no Tie,no Tie,yes Leeds United,yes Atletico,no Tie,yes Real Betis,yes Real Madrid,yes Barcelona,no Tie,yes Over 1.5 goals scored,no Tie,no Tie,yes PSG,no Tie,yes Al Qadsiah,yes Inter",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-person-al-win-the-2028-us-presidential-election",
-        "question": "Will Person AL win the 2028 US Presidential Election?",
-        "resolution_at": "2028-11-07T00:00:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=us,al;anchors=us,al",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:25:14.842Z",
-      "last_seen_at": "2026-11-27T05:25:14.842Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026K64EDAN5NVVB2XKR-F63NNWXTJ|will-person-al-win-the-2028-us-presidential-election",
-      "title": "Will Person AL win the 2028 US Presidential Election?",
-      "category": "politics",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026K64EDAN5NVVB2XKR-F63NNWXTJ",
-        "title": "yes Both Teams To Score,yes Over 2.5 goals scored,yes Both Teams To Score,yes Both Teams To Score,yes Leeds United,yes Arsenal,no Crystal Palace,yes Liverpool,yes Atletico,yes Real Betis,yes Barcelona wins by more than 1.5 goals,yes Both Teams To Score,yes PSG wins by more than 1.5 goals,yes Al Qadsiah wins by more than 1.5 goals,yes Both Teams To Score,no Venezia,yes Inter,no Torino,no Juventus,yes Over 0.5 goals scored",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-person-al-win-the-2028-us-presidential-election",
-        "question": "Will Person AL win the 2028 US Presidential Election?",
-        "resolution_at": "2028-11-07T00:00:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=us,win,al;anchors=us,al",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:25:14.842Z",
-      "last_seen_at": "2026-11-27T05:25:14.842Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026K64EDAN5NVVB2XKR-Q3KXUWUVU|will-person-al-win-the-2028-us-presidential-election",
-      "title": "Will Person AL win the 2028 US Presidential Election?",
-      "category": "politics",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026K64EDAN5NVVB2XKR-Q3KXUWUVU",
-        "title": "yes Both Teams To Score,yes Over 2.5 goals scored,yes Both Teams To Score,yes Both Teams To Score,yes Leeds United,yes Arsenal,no Crystal Palace,yes Liverpool,yes Atletico,yes Real Betis,yes Barcelona wins by more than 1.5 goals,yes Both Teams To Score,yes PSG wins by more than 1.5 goals,yes Al Qadsiah wins by more than 1.5 goals,yes Both Teams To Score,no Venezia,yes Inter,no Torino,yes Juventus,yes Over 0.5 goals scored",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-person-al-win-the-2028-us-presidential-election",
-        "question": "Will Person AL win the 2028 US Presidential Election?",
-        "resolution_at": "2028-11-07T00:00:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=us,win,al;anchors=us,al",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:25:14.842Z",
-      "last_seen_at": "2026-11-27T05:25:14.842Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026QVQXMQT7J37ACM6U-JVY6QNWZ6|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026QVQXMQT7J37ACM6U-JVY6QNWZ6",
-        "title": "yes New Mexico,yes South Alabama,yes Buffalo,yes Florida,yes Wisconsin,yes Ole Miss,yes North Dakota St.,yes Iowa,yes Memphis,yes Texas,yes UTSA,yes Toledo,yes Utah,yes Lehigh,yes Miami (FL),yes Central Michigan,yes UConn,yes East Carolina,yes Harvard,yes North Dakota,yes Northwestern,yes Louisville,yes LSU,yes Georgia Southern,yes Ohio St.,yes Navy,yes North Carolina,yes Notre Dame,yes Old Dominion",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,north;anchors=south,north",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-11-27T05:25:14.842Z",
-      "last_seen_at": "2026-11-27T05:25:14.842Z"
+      "last_seen_at": "2026-12-03T12:08:50.306Z"
     }
   ],
   "paper_positions": [
