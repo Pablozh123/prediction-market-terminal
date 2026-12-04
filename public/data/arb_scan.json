@@ -1,6 +1,6 @@
 {
   "schema": "arb_scan/2",
-  "generated_at": "2026-12-03T12:10:23.516Z",
+  "generated_at": "2026-12-04T20:46:16.349Z",
   "generator": {
     "repo": "prediction-alpha-bot",
     "git_sha": "e546d107c0ef",
@@ -8,10 +8,10 @@
   },
   "disclaimer": "Paper-only research. Not trading advice.",
   "health": {
-    "last_cycle_at": "2026-12-03T12:10:23.484Z",
-    "cycles_24h": 8,
+    "last_cycle_at": "2026-12-04T20:46:16.341Z",
+    "cycles_24h": 15,
     "errors_24h": 0,
-    "scan_interval_ms": 82158,
+    "scan_interval_ms": 30362,
     "configured_interval_ms": 10000,
     "alive": true
   },
@@ -27,8 +27,8 @@
     "fee_model_version": "2026-07-30"
   },
   "summary": {
-    "raw_candidates_24h": 15,
-    "near_miss_24h": 6376,
+    "raw_candidates_24h": 30,
+    "near_miss_24h": 11985,
     "validated_24h": 0,
     "candidates_24h": 0,
     "paper_fired_24h": 0,
@@ -54,7 +54,7 @@
       "label": "Within-market YES+NO (Polymarket)",
       "class": "same_market_complement",
       "raw_24h": 0,
-      "near_miss_24h": 6376,
+      "near_miss_24h": 11985,
       "validated_24h": 0,
       "candidates_24h": 0,
       "paper_24h": 0,
@@ -75,7 +75,7 @@
       "id": "cross_venue_yes_no_arb",
       "label": "Cross-venue YES/NO (Kalshi x Polymarket)",
       "class": "cross_venue_complement",
-      "raw_24h": 15,
+      "raw_24h": 30,
       "near_miss_24h": 0,
       "validated_24h": 0,
       "candidates_24h": 0,
@@ -88,31 +88,31 @@
       "reason": "compound_kalshi_market",
       "label": "Kalshi market bundles several outcomes",
       "gate": 1,
-      "count": 10
+      "count": 20
     },
     {
       "reason": "rule_review_not_equivalent",
       "label": "a person found the two rulebooks not equivalent",
       "gate": 1,
-      "count": 2
+      "count": 4
     },
     {
       "reason": "resolution_time_mismatch",
       "label": "resolution times differ",
       "gate": 1,
-      "count": 1
+      "count": 2
     },
     {
       "reason": "non_positive_executable_edge",
       "label": "edge gone at executable prices",
       "gate": 3,
-      "count": 1
+      "count": 2
     },
     {
       "reason": "below_annualized_hurdle",
       "label": "annualised net return below the hurdle rate",
       "gate": 4,
-      "count": 1
+      "count": 2
     }
   ],
   "vocabulary": {
@@ -457,7 +457,7 @@
   },
   "opportunities": [
     {
-      "id": "506b75be-1b95-4da0-9102-7a8b83cccfef",
+      "id": "12fdd79a-a1b4-4d6f-990b-0a036526f4c2",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
@@ -470,27 +470,27 @@
         {
           "venue": "polymarket",
           "side": "YES",
-          "price": 0.018366,
-          "size_usd": 551.6474,
+          "price": 0.018546,
+          "size_usd": 622.684,
           "role": "taker",
-          "fee_usd": 21.6606
+          "fee_usd": 24.4454
         },
         {
           "venue": "kalshi",
           "side": "NO",
           "price": 0.975,
-          "size_usd": 29285.4315,
+          "size_usd": 32735.7323,
           "role": "taker",
-          "fee_usd": 51.25
+          "fee_usd": 57.29
         }
       ],
-      "gross_edge_bps": 66.78,
-      "executable_net_edge_bps": 42.35,
-      "net_profit_usd": 126.35,
-      "depth_usd": 29796.0493,
-      "capital_usd": 29837.0789,
-      "days_to_resolution": 705.1196,
-      "annualized_pct": 0.22,
+      "gross_edge_bps": 64.96,
+      "executable_net_edge_bps": 40.46,
+      "net_profit_usd": 134.96,
+      "depth_usd": 33306.5091,
+      "capital_usd": 33358.4162,
+      "days_to_resolution": 703.7603,
+      "annualized_pct": 0.21,
       "hurdle_met": false,
       "capital_lock_class": "long",
       "resolution_at_by_venue": {
@@ -503,148 +503,12 @@
       "rule_match": "unverified",
       "rule_screen": "passed",
       "rule_review": "pending",
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z",
-      "open_seconds": 0
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z",
+      "open_seconds": 277
     },
     {
-      "id": "1c3d6aa3-19f9-43c1-9d9a-1d2ad8a8f438",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will Party B win the 2028 US Presidential Election?",
-      "market_ref": "will-party-b-win-the-2028-us-presidential-election",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 704.4939,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "2c7ef4d6-6787-453b-bb60-89a2791f792e",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will Donald Trump win the 2028 US Presidential Election?",
-      "market_ref": "will-donald-trump-win-the-2028-us-presidential-election",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 780.1189,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": "2029-01-21T15:00:00.000Z",
-        "polymarket": "2028-11-07T00:00:00.000Z"
-      },
-      "status": "rejected",
-      "rejection_reason": "rule_review_not_equivalent",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "resolution_time_mismatch",
-      "rule_review": "not_equivalent",
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "4a61203e-3f3f-4403-8d9f-9891d1f6e5ff",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will Party C win the 2028 US Presidential Election?",
-      "market_ref": "will-party-c-win-the-2028-us-presidential-election",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 704.4939,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "74b37487-660c-4141-9cc6-677beaf39775",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 28.7015,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "7cdd400c-7b36-480e-b873-9cfdaa95e61b",
+      "id": "21fd9992-d942-476b-ac53-bee14e556b58",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
@@ -659,7 +523,7 @@
       "net_profit_usd": null,
       "depth_usd": 0,
       "capital_usd": 0,
-      "days_to_resolution": 780.1189,
+      "days_to_resolution": 778.7595,
       "annualized_pct": null,
       "hurdle_met": null,
       "capital_lock_class": "long",
@@ -673,27 +537,27 @@
       "rule_match": "mismatch",
       "rule_screen": "resolution_time_mismatch",
       "rule_review": "not_equivalent",
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z",
-      "open_seconds": 0
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z",
+      "open_seconds": 277
     },
     {
-      "id": "92b55b87-0193-4a27-aa5b-402fae3e65b4",
+      "id": "227a57d0-5864-413f-a0b0-bfc7f182b2cb",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
         "kalshi",
         "polymarket"
       ],
-      "title": "Will Person AL win the 2028 US Presidential Election?",
-      "market_ref": "will-person-al-win-the-2028-us-presidential-election",
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "market_ref": "will-lebron-james-win-the-2028-us-presidential-election",
       "legs": [],
       "gross_edge_bps": null,
       "executable_net_edge_bps": null,
       "net_profit_usd": null,
       "depth_usd": 0,
       "capital_usd": 0,
-      "days_to_resolution": 704.4939,
+      "days_to_resolution": 704.3422,
       "annualized_pct": null,
       "hurdle_met": null,
       "capital_lock_class": "long",
@@ -707,148 +571,12 @@
       "rule_match": "mismatch",
       "rule_screen": "compound_market",
       "rule_review": "none",
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z",
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z",
       "open_seconds": 0
     },
     {
-      "id": "b3cf5a44-f2ba-4d9a-bed5-49718a9505f1",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will North Korea invade South Korea before 2027?",
-      "market_ref": "will-north-korea-invade-south-korea-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 28.7015,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "be624c21-e5bc-4851-933b-3667f8d037fb",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will Trump recognize Somaliland before 2027?",
-      "market_ref": "will-trump-recognize-somaliland-before-2027",
-      "legs": [],
-      "gross_edge_bps": -60,
-      "executable_net_edge_bps": -84,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 29.1189,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": "2027-01-01T15:00:00.000Z",
-        "polymarket": "2027-01-01T04:59:00.000Z"
-      },
-      "status": "rejected",
-      "rejection_reason": "non_positive_executable_edge",
-      "gate_failed": 3,
-      "rule_match": "unverified",
-      "rule_screen": "passed",
-      "rule_review": "pending",
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "bec5407c-fbda-4bcf-8f36-ca595dd41f21",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "U.S. agrees to a new trade deal with \"South Africa\" before 2027?",
-      "market_ref": "us-agrees-to-a-new-trade-deal-with-south-africa-before-2027",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 28.7015,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "ceacd68c-554d-434a-8dc6-78c2cd7f84a2",
-      "strategy": "cross_venue_yes_no_arb",
-      "class": "cross_venue_complement",
-      "venues": [
-        "kalshi",
-        "polymarket"
-      ],
-      "title": "Will Party A win the 2028 US Presidential Election?",
-      "market_ref": "will-party-a-win-the-2028-us-presidential-election",
-      "legs": [],
-      "gross_edge_bps": null,
-      "executable_net_edge_bps": null,
-      "net_profit_usd": null,
-      "depth_usd": 0,
-      "capital_usd": 0,
-      "days_to_resolution": 704.4939,
-      "annualized_pct": null,
-      "hurdle_met": null,
-      "capital_lock_class": "long",
-      "resolution_at_by_venue": {
-        "kalshi": null,
-        "polymarket": null
-      },
-      "status": "rejected",
-      "rejection_reason": "compound_kalshi_market",
-      "gate_failed": 1,
-      "rule_match": "mismatch",
-      "rule_screen": "compound_market",
-      "rule_review": "none",
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z",
-      "open_seconds": 0
-    },
-    {
-      "id": "d935b1c6-dca4-4383-885e-e76f0bc26097",
+      "id": "327bf0a3-67a2-4ef1-883e-3f20faa912fa",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
@@ -863,7 +591,7 @@
       "net_profit_usd": null,
       "depth_usd": 0,
       "capital_usd": 0,
-      "days_to_resolution": 179.0772,
+      "days_to_resolution": 177.7179,
       "annualized_pct": null,
       "hurdle_met": null,
       "capital_lock_class": "long",
@@ -877,27 +605,27 @@
       "rule_match": "mismatch",
       "rule_screen": "resolution_time_mismatch",
       "rule_review": "pending",
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z",
-      "open_seconds": 0
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z",
+      "open_seconds": 277
     },
     {
-      "id": "e033376a-7996-47b3-a058-ffbd9d892af1",
+      "id": "4c9bfd95-5883-4294-bac2-cda358114257",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
         "kalshi",
         "polymarket"
       ],
-      "title": "U.S. agrees to a new trade deal with \"South Africa\" before 2027?",
-      "market_ref": "us-agrees-to-a-new-trade-deal-with-south-africa-before-2027",
+      "title": "Will Person CP win the 2028 US Presidential Election?",
+      "market_ref": "will-person-cp-win-the-2028-us-presidential-election",
       "legs": [],
       "gross_edge_bps": null,
       "executable_net_edge_bps": null,
       "net_profit_usd": null,
       "depth_usd": 0,
       "capital_usd": 0,
-      "days_to_resolution": 28.7015,
+      "days_to_resolution": 703.1345,
       "annualized_pct": null,
       "hurdle_met": null,
       "capital_lock_class": "long",
@@ -911,27 +639,27 @@
       "rule_match": "mismatch",
       "rule_screen": "compound_market",
       "rule_review": "none",
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z",
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z",
       "open_seconds": 0
     },
     {
-      "id": "f1c0057a-f7eb-4790-9f77-b713690b58fb",
+      "id": "5f62a888-a0fa-49c4-9e46-579175c517cc",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
         "kalshi",
         "polymarket"
       ],
-      "title": "Will Party D win the 2028 US Presidential Election?",
-      "market_ref": "will-party-d-win-the-2028-us-presidential-election",
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "market_ref": "will-lebron-james-win-the-2028-us-presidential-election",
       "legs": [],
       "gross_edge_bps": null,
       "executable_net_edge_bps": null,
       "net_profit_usd": null,
       "depth_usd": 0,
       "capital_usd": 0,
-      "days_to_resolution": 704.4939,
+      "days_to_resolution": 704.3422,
       "annualized_pct": null,
       "hurdle_met": null,
       "capital_lock_class": "long",
@@ -945,27 +673,27 @@
       "rule_match": "mismatch",
       "rule_screen": "compound_market",
       "rule_review": "none",
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z",
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z",
       "open_seconds": 0
     },
     {
-      "id": "f540ef09-b27e-469d-8111-d93a697e3ae2",
+      "id": "68ec70b0-4c16-4f33-a5fc-c3ec5a7e9571",
       "strategy": "cross_venue_yes_no_arb",
       "class": "cross_venue_complement",
       "venues": [
         "kalshi",
         "polymarket"
       ],
-      "title": "Will Marco Rubio win the 2028 US Presidential Election?",
-      "market_ref": "will-marco-rubio-win-the-2028-us-presidential-election",
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "market_ref": "will-lebron-james-win-the-2028-us-presidential-election",
       "legs": [],
       "gross_edge_bps": null,
       "executable_net_edge_bps": null,
       "net_profit_usd": null,
       "depth_usd": 0,
       "capital_usd": 0,
-      "days_to_resolution": 705.7015,
+      "days_to_resolution": 704.3422,
       "annualized_pct": null,
       "hurdle_met": null,
       "capital_lock_class": "long",
@@ -979,8 +707,620 @@
       "rule_match": "mismatch",
       "rule_screen": "compound_market",
       "rule_review": "none",
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z",
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z",
+      "open_seconds": 0
+    },
+    {
+      "id": "8df682c3-1a2d-4fd2-a221-48f01306e8eb",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will Donald Trump win the 2028 US Presidential Election?",
+      "market_ref": "will-donald-trump-win-the-2028-us-presidential-election",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 778.7595,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": "2029-01-21T15:00:00.000Z",
+        "polymarket": "2028-11-07T00:00:00.000Z"
+      },
+      "status": "rejected",
+      "rejection_reason": "rule_review_not_equivalent",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "resolution_time_mismatch",
+      "rule_review": "not_equivalent",
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z",
+      "open_seconds": 277
+    },
+    {
+      "id": "a4763a10-659b-4817-be40-a8f2179b73bc",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "market_ref": "will-lebron-james-win-the-2028-us-presidential-election",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 704.3422,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": null,
+        "polymarket": null
+      },
+      "status": "rejected",
+      "rejection_reason": "compound_kalshi_market",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "compound_market",
+      "rule_review": "none",
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z",
+      "open_seconds": 0
+    },
+    {
+      "id": "a72634a8-78c6-4e0e-acb9-3050f7a1287c",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "market_ref": "will-lebron-james-win-the-2028-us-presidential-election",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 704.3422,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": null,
+        "polymarket": null
+      },
+      "status": "rejected",
+      "rejection_reason": "compound_kalshi_market",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "compound_market",
+      "rule_review": "none",
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z",
+      "open_seconds": 0
+    },
+    {
+      "id": "b750ad89-ad33-4ec5-a4d4-cb5a305c83d2",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will Trump recognize Somaliland before 2027?",
+      "market_ref": "will-trump-recognize-somaliland-before-2027",
+      "legs": [],
+      "gross_edge_bps": -110,
+      "executable_net_edge_bps": -134,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 27.7595,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": "2027-01-01T15:00:00.000Z",
+        "polymarket": "2027-01-01T04:59:00.000Z"
+      },
+      "status": "rejected",
+      "rejection_reason": "non_positive_executable_edge",
+      "gate_failed": 3,
+      "rule_match": "unverified",
+      "rule_screen": "passed",
+      "rule_review": "pending",
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z",
+      "open_seconds": 277
+    },
+    {
+      "id": "b77ce9df-4333-4b46-912b-c7463d4f22d2",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "market_ref": "will-lebron-james-win-the-2028-us-presidential-election",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 704.3422,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": null,
+        "polymarket": null
+      },
+      "status": "rejected",
+      "rejection_reason": "compound_kalshi_market",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "compound_market",
+      "rule_review": "none",
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z",
+      "open_seconds": 0
+    },
+    {
+      "id": "ca23ccda-ec1c-46d5-8d4a-7903aad7ad97",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "market_ref": "will-lebron-james-win-the-2028-us-presidential-election",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 704.3422,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": null,
+        "polymarket": null
+      },
+      "status": "rejected",
+      "rejection_reason": "compound_kalshi_market",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "compound_market",
+      "rule_review": "none",
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z",
+      "open_seconds": 0
+    },
+    {
+      "id": "cb5ede3c-731a-4c99-9ff1-16b156990225",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "market_ref": "will-lebron-james-win-the-2028-us-presidential-election",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 704.3422,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": null,
+        "polymarket": null
+      },
+      "status": "rejected",
+      "rejection_reason": "compound_kalshi_market",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "compound_market",
+      "rule_review": "none",
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z",
+      "open_seconds": 0
+    },
+    {
+      "id": "f3b0d554-f77d-497a-bb44-740baaacfa12",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will LeBron James win the 2028 Democratic presidential nomination?",
+      "market_ref": "will-lebron-james-win-the-2028-democratic-presidential-nomination",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 704.3422,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": null,
+        "polymarket": null
+      },
+      "status": "rejected",
+      "rejection_reason": "compound_kalshi_market",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "compound_market",
+      "rule_review": "none",
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z",
+      "open_seconds": 0
+    },
+    {
+      "id": "117219a2-a6e3-4c4f-821a-9e1b15ed5257",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will Person CP win the 2028 US Presidential Election?",
+      "market_ref": "will-person-cp-win-the-2028-us-presidential-election",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 703.1378,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": null,
+        "polymarket": null
+      },
+      "status": "rejected",
+      "rejection_reason": "compound_kalshi_market",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "compound_market",
+      "rule_review": "none",
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z",
+      "open_seconds": 0
+    },
+    {
+      "id": "15bbd465-7bf6-4eb8-8506-e347a869eb55",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "market_ref": "will-lebron-james-win-the-2028-us-presidential-election",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 704.3454,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": null,
+        "polymarket": null
+      },
+      "status": "rejected",
+      "rejection_reason": "compound_kalshi_market",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "compound_market",
+      "rule_review": "none",
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z",
+      "open_seconds": 0
+    },
+    {
+      "id": "2d935015-d4b4-49a6-80e8-b97a6f7e43e8",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will Person CP win the 2028 US Presidential Election?",
+      "market_ref": "will-person-cp-win-the-2028-us-presidential-election",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 703.1378,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": null,
+        "polymarket": null
+      },
+      "status": "rejected",
+      "rejection_reason": "compound_kalshi_market",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "compound_market",
+      "rule_review": "none",
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z",
+      "open_seconds": 0
+    },
+    {
+      "id": "7b1609da-9a00-45e8-a95a-94acd42c7d43",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "market_ref": "will-lebron-james-win-the-2028-us-presidential-election",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 704.3454,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": null,
+        "polymarket": null
+      },
+      "status": "rejected",
+      "rejection_reason": "compound_kalshi_market",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "compound_market",
+      "rule_review": "none",
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z",
+      "open_seconds": 0
+    },
+    {
+      "id": "8954fd3d-af13-48d3-ab18-bffecaa23870",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "market_ref": "will-lebron-james-win-the-2028-us-presidential-election",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 704.3454,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": null,
+        "polymarket": null
+      },
+      "status": "rejected",
+      "rejection_reason": "compound_kalshi_market",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "compound_market",
+      "rule_review": "none",
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z",
+      "open_seconds": 0
+    },
+    {
+      "id": "bab74ba2-35e3-4ddf-9133-90795c403af1",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "market_ref": "will-lebron-james-win-the-2028-us-presidential-election",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 704.3454,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": null,
+        "polymarket": null
+      },
+      "status": "rejected",
+      "rejection_reason": "compound_kalshi_market",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "compound_market",
+      "rule_review": "none",
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z",
+      "open_seconds": 0
+    },
+    {
+      "id": "c0ad6e93-4069-4296-8e3a-441925ef7812",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will Person CP win the 2028 US Presidential Election?",
+      "market_ref": "will-person-cp-win-the-2028-us-presidential-election",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 703.1378,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": null,
+        "polymarket": null
+      },
+      "status": "rejected",
+      "rejection_reason": "compound_kalshi_market",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "compound_market",
+      "rule_review": "none",
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z",
+      "open_seconds": 0
+    },
+    {
+      "id": "c119ec32-1cc1-408c-a449-877009d1e667",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "market_ref": "will-lebron-james-win-the-2028-us-presidential-election",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 704.3454,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": null,
+        "polymarket": null
+      },
+      "status": "rejected",
+      "rejection_reason": "compound_kalshi_market",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "compound_market",
+      "rule_review": "none",
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z",
+      "open_seconds": 0
+    },
+    {
+      "id": "d259da68-3968-47ac-8dd1-982fb85e7e80",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "market_ref": "will-lebron-james-win-the-2028-us-presidential-election",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 704.3454,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": null,
+        "polymarket": null
+      },
+      "status": "rejected",
+      "rejection_reason": "compound_kalshi_market",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "compound_market",
+      "rule_review": "none",
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z",
+      "open_seconds": 0
+    },
+    {
+      "id": "ece03a0a-2123-469f-9a80-f4faf2855d4a",
+      "strategy": "cross_venue_yes_no_arb",
+      "class": "cross_venue_complement",
+      "venues": [
+        "kalshi",
+        "polymarket"
+      ],
+      "title": "Will Person CP win the 2028 US Presidential Election?",
+      "market_ref": "will-person-cp-win-the-2028-us-presidential-election",
+      "legs": [],
+      "gross_edge_bps": null,
+      "executable_net_edge_bps": null,
+      "net_profit_usd": null,
+      "depth_usd": 0,
+      "capital_usd": 0,
+      "days_to_resolution": 703.1378,
+      "annualized_pct": null,
+      "hurdle_met": null,
+      "capital_lock_class": "long",
+      "resolution_at_by_venue": {
+        "kalshi": null,
+        "polymarket": null
+      },
+      "status": "rejected",
+      "rejection_reason": "compound_kalshi_market",
+      "gate_failed": 1,
+      "rule_match": "mismatch",
+      "rule_screen": "compound_market",
+      "rule_review": "none",
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z",
       "open_seconds": 0
     }
   ],
@@ -991,25 +1331,25 @@
       "reason": "compound_kalshi_market",
       "label": "Kalshi market bundles several outcomes",
       "gate": 1,
-      "count_24h": 10,
+      "count_24h": 20,
       "examples": [
         {
-          "id": "bec5407c-fbda-4bcf-8f36-ca595dd41f21",
+          "id": "f3b0d554-f77d-497a-bb44-740baaacfa12",
           "strategy": "cross_venue_yes_no_arb",
           "class": "cross_venue_complement",
           "venues": [
             "kalshi",
             "polymarket"
           ],
-          "title": "U.S. agrees to a new trade deal with \"South Africa\" before 2027?",
-          "market_ref": "us-agrees-to-a-new-trade-deal-with-south-africa-before-2027",
+          "title": "Will LeBron James win the 2028 Democratic presidential nomination?",
+          "market_ref": "will-lebron-james-win-the-2028-democratic-presidential-nomination",
           "legs": [],
           "gross_edge_bps": null,
           "executable_net_edge_bps": null,
           "net_profit_usd": null,
           "depth_usd": 0,
           "capital_usd": 0,
-          "days_to_resolution": 28.7015,
+          "days_to_resolution": 704.3422,
           "annualized_pct": null,
           "hurdle_met": null,
           "capital_lock_class": "long",
@@ -1023,27 +1363,27 @@
           "rule_match": "mismatch",
           "rule_screen": "compound_market",
           "rule_review": "none",
-          "first_seen_at": "2026-12-03T12:08:50.306Z",
-          "last_seen_at": "2026-12-03T12:08:50.306Z",
+          "first_seen_at": "2026-12-04T20:46:15.247Z",
+          "last_seen_at": "2026-12-04T20:46:15.247Z",
           "open_seconds": 0
         },
         {
-          "id": "e033376a-7996-47b3-a058-ffbd9d892af1",
+          "id": "b77ce9df-4333-4b46-912b-c7463d4f22d2",
           "strategy": "cross_venue_yes_no_arb",
           "class": "cross_venue_complement",
           "venues": [
             "kalshi",
             "polymarket"
           ],
-          "title": "U.S. agrees to a new trade deal with \"South Africa\" before 2027?",
-          "market_ref": "us-agrees-to-a-new-trade-deal-with-south-africa-before-2027",
+          "title": "Will LeBron James win the 2028 US Presidential Election?",
+          "market_ref": "will-lebron-james-win-the-2028-us-presidential-election",
           "legs": [],
           "gross_edge_bps": null,
           "executable_net_edge_bps": null,
           "net_profit_usd": null,
           "depth_usd": 0,
           "capital_usd": 0,
-          "days_to_resolution": 28.7015,
+          "days_to_resolution": 704.3422,
           "annualized_pct": null,
           "hurdle_met": null,
           "capital_lock_class": "long",
@@ -1057,27 +1397,27 @@
           "rule_match": "mismatch",
           "rule_screen": "compound_market",
           "rule_review": "none",
-          "first_seen_at": "2026-12-03T12:08:50.306Z",
-          "last_seen_at": "2026-12-03T12:08:50.306Z",
+          "first_seen_at": "2026-12-04T20:46:15.247Z",
+          "last_seen_at": "2026-12-04T20:46:15.247Z",
           "open_seconds": 0
         },
         {
-          "id": "f540ef09-b27e-469d-8111-d93a697e3ae2",
+          "id": "a4763a10-659b-4817-be40-a8f2179b73bc",
           "strategy": "cross_venue_yes_no_arb",
           "class": "cross_venue_complement",
           "venues": [
             "kalshi",
             "polymarket"
           ],
-          "title": "Will Marco Rubio win the 2028 US Presidential Election?",
-          "market_ref": "will-marco-rubio-win-the-2028-us-presidential-election",
+          "title": "Will LeBron James win the 2028 US Presidential Election?",
+          "market_ref": "will-lebron-james-win-the-2028-us-presidential-election",
           "legs": [],
           "gross_edge_bps": null,
           "executable_net_edge_bps": null,
           "net_profit_usd": null,
           "depth_usd": 0,
           "capital_usd": 0,
-          "days_to_resolution": 705.7015,
+          "days_to_resolution": 704.3422,
           "annualized_pct": null,
           "hurdle_met": null,
           "capital_lock_class": "long",
@@ -1091,27 +1431,27 @@
           "rule_match": "mismatch",
           "rule_screen": "compound_market",
           "rule_review": "none",
-          "first_seen_at": "2026-12-03T12:08:50.306Z",
-          "last_seen_at": "2026-12-03T12:08:50.306Z",
+          "first_seen_at": "2026-12-04T20:46:15.247Z",
+          "last_seen_at": "2026-12-04T20:46:15.247Z",
           "open_seconds": 0
         },
         {
-          "id": "b3cf5a44-f2ba-4d9a-bed5-49718a9505f1",
+          "id": "68ec70b0-4c16-4f33-a5fc-c3ec5a7e9571",
           "strategy": "cross_venue_yes_no_arb",
           "class": "cross_venue_complement",
           "venues": [
             "kalshi",
             "polymarket"
           ],
-          "title": "Will North Korea invade South Korea before 2027?",
-          "market_ref": "will-north-korea-invade-south-korea-before-2027",
+          "title": "Will LeBron James win the 2028 US Presidential Election?",
+          "market_ref": "will-lebron-james-win-the-2028-us-presidential-election",
           "legs": [],
           "gross_edge_bps": null,
           "executable_net_edge_bps": null,
           "net_profit_usd": null,
           "depth_usd": 0,
           "capital_usd": 0,
-          "days_to_resolution": 28.7015,
+          "days_to_resolution": 704.3422,
           "annualized_pct": null,
           "hurdle_met": null,
           "capital_lock_class": "long",
@@ -1125,27 +1465,27 @@
           "rule_match": "mismatch",
           "rule_screen": "compound_market",
           "rule_review": "none",
-          "first_seen_at": "2026-12-03T12:08:50.306Z",
-          "last_seen_at": "2026-12-03T12:08:50.306Z",
+          "first_seen_at": "2026-12-04T20:46:15.247Z",
+          "last_seen_at": "2026-12-04T20:46:15.247Z",
           "open_seconds": 0
         },
         {
-          "id": "74b37487-660c-4141-9cc6-677beaf39775",
+          "id": "5f62a888-a0fa-49c4-9e46-579175c517cc",
           "strategy": "cross_venue_yes_no_arb",
           "class": "cross_venue_complement",
           "venues": [
             "kalshi",
             "polymarket"
           ],
-          "title": "Will North Korea invade South Korea before 2027?",
-          "market_ref": "will-north-korea-invade-south-korea-before-2027",
+          "title": "Will LeBron James win the 2028 US Presidential Election?",
+          "market_ref": "will-lebron-james-win-the-2028-us-presidential-election",
           "legs": [],
           "gross_edge_bps": null,
           "executable_net_edge_bps": null,
           "net_profit_usd": null,
           "depth_usd": 0,
           "capital_usd": 0,
-          "days_to_resolution": 28.7015,
+          "days_to_resolution": 704.3422,
           "annualized_pct": null,
           "hurdle_met": null,
           "capital_lock_class": "long",
@@ -1159,8 +1499,8 @@
           "rule_match": "mismatch",
           "rule_screen": "compound_market",
           "rule_review": "none",
-          "first_seen_at": "2026-12-03T12:08:50.306Z",
-          "last_seen_at": "2026-12-03T12:08:50.306Z",
+          "first_seen_at": "2026-12-04T20:46:15.247Z",
+          "last_seen_at": "2026-12-04T20:46:15.247Z",
           "open_seconds": 0
         }
       ]
@@ -1169,10 +1509,10 @@
       "reason": "rule_review_not_equivalent",
       "label": "a person found the two rulebooks not equivalent",
       "gate": 1,
-      "count_24h": 2,
+      "count_24h": 4,
       "examples": [
         {
-          "id": "2c7ef4d6-6787-453b-bb60-89a2791f792e",
+          "id": "8df682c3-1a2d-4fd2-a221-48f01306e8eb",
           "strategy": "cross_venue_yes_no_arb",
           "class": "cross_venue_complement",
           "venues": [
@@ -1187,7 +1527,7 @@
           "net_profit_usd": null,
           "depth_usd": 0,
           "capital_usd": 0,
-          "days_to_resolution": 780.1189,
+          "days_to_resolution": 778.7595,
           "annualized_pct": null,
           "hurdle_met": null,
           "capital_lock_class": "long",
@@ -1201,12 +1541,12 @@
           "rule_match": "mismatch",
           "rule_screen": "resolution_time_mismatch",
           "rule_review": "not_equivalent",
-          "first_seen_at": "2026-12-03T12:08:50.306Z",
-          "last_seen_at": "2026-12-03T12:08:50.306Z",
-          "open_seconds": 0
+          "first_seen_at": "2026-12-04T20:41:37.295Z",
+          "last_seen_at": "2026-12-04T20:46:15.247Z",
+          "open_seconds": 277
         },
         {
-          "id": "7cdd400c-7b36-480e-b873-9cfdaa95e61b",
+          "id": "21fd9992-d942-476b-ac53-bee14e556b58",
           "strategy": "cross_venue_yes_no_arb",
           "class": "cross_venue_complement",
           "venues": [
@@ -1221,7 +1561,7 @@
           "net_profit_usd": null,
           "depth_usd": 0,
           "capital_usd": 0,
-          "days_to_resolution": 780.1189,
+          "days_to_resolution": 778.7595,
           "annualized_pct": null,
           "hurdle_met": null,
           "capital_lock_class": "long",
@@ -1235,9 +1575,9 @@
           "rule_match": "mismatch",
           "rule_screen": "resolution_time_mismatch",
           "rule_review": "not_equivalent",
-          "first_seen_at": "2026-12-03T12:08:50.306Z",
-          "last_seen_at": "2026-12-03T12:08:50.306Z",
-          "open_seconds": 0
+          "first_seen_at": "2026-12-04T20:41:37.295Z",
+          "last_seen_at": "2026-12-04T20:46:15.247Z",
+          "open_seconds": 277
         }
       ]
     },
@@ -1245,10 +1585,10 @@
       "reason": "resolution_time_mismatch",
       "label": "resolution times differ",
       "gate": 1,
-      "count_24h": 1,
+      "count_24h": 2,
       "examples": [
         {
-          "id": "d935b1c6-dca4-4383-885e-e76f0bc26097",
+          "id": "327bf0a3-67a2-4ef1-883e-3f20faa912fa",
           "strategy": "cross_venue_yes_no_arb",
           "class": "cross_venue_complement",
           "venues": [
@@ -1263,7 +1603,7 @@
           "net_profit_usd": null,
           "depth_usd": 0,
           "capital_usd": 0,
-          "days_to_resolution": 179.0772,
+          "days_to_resolution": 177.7179,
           "annualized_pct": null,
           "hurdle_met": null,
           "capital_lock_class": "long",
@@ -1277,9 +1617,9 @@
           "rule_match": "mismatch",
           "rule_screen": "resolution_time_mismatch",
           "rule_review": "pending",
-          "first_seen_at": "2026-12-03T12:08:50.306Z",
-          "last_seen_at": "2026-12-03T12:08:50.306Z",
-          "open_seconds": 0
+          "first_seen_at": "2026-12-04T20:41:37.295Z",
+          "last_seen_at": "2026-12-04T20:46:15.247Z",
+          "open_seconds": 277
         }
       ]
     },
@@ -1287,10 +1627,10 @@
       "reason": "non_positive_executable_edge",
       "label": "edge gone at executable prices",
       "gate": 3,
-      "count_24h": 1,
+      "count_24h": 2,
       "examples": [
         {
-          "id": "be624c21-e5bc-4851-933b-3667f8d037fb",
+          "id": "b750ad89-ad33-4ec5-a4d4-cb5a305c83d2",
           "strategy": "cross_venue_yes_no_arb",
           "class": "cross_venue_complement",
           "venues": [
@@ -1300,12 +1640,12 @@
           "title": "Will Trump recognize Somaliland before 2027?",
           "market_ref": "will-trump-recognize-somaliland-before-2027",
           "legs": [],
-          "gross_edge_bps": -60,
-          "executable_net_edge_bps": -84,
+          "gross_edge_bps": -110,
+          "executable_net_edge_bps": -134,
           "net_profit_usd": null,
           "depth_usd": 0,
           "capital_usd": 0,
-          "days_to_resolution": 29.1189,
+          "days_to_resolution": 27.7595,
           "annualized_pct": null,
           "hurdle_met": null,
           "capital_lock_class": "long",
@@ -1319,9 +1659,9 @@
           "rule_match": "unverified",
           "rule_screen": "passed",
           "rule_review": "pending",
-          "first_seen_at": "2026-12-03T12:08:50.306Z",
-          "last_seen_at": "2026-12-03T12:08:50.306Z",
-          "open_seconds": 0
+          "first_seen_at": "2026-12-04T20:41:37.295Z",
+          "last_seen_at": "2026-12-04T20:46:15.247Z",
+          "open_seconds": 277
         }
       ]
     },
@@ -1329,10 +1669,10 @@
       "reason": "below_annualized_hurdle",
       "label": "annualised net return below the hurdle rate",
       "gate": 4,
-      "count_24h": 1,
+      "count_24h": 2,
       "examples": [
         {
-          "id": "506b75be-1b95-4da0-9102-7a8b83cccfef",
+          "id": "12fdd79a-a1b4-4d6f-990b-0a036526f4c2",
           "strategy": "cross_venue_yes_no_arb",
           "class": "cross_venue_complement",
           "venues": [
@@ -1345,27 +1685,27 @@
             {
               "venue": "polymarket",
               "side": "YES",
-              "price": 0.018366,
-              "size_usd": 551.6474,
+              "price": 0.018546,
+              "size_usd": 622.684,
               "role": "taker",
-              "fee_usd": 21.6606
+              "fee_usd": 24.4454
             },
             {
               "venue": "kalshi",
               "side": "NO",
               "price": 0.975,
-              "size_usd": 29285.4315,
+              "size_usd": 32735.7323,
               "role": "taker",
-              "fee_usd": 51.25
+              "fee_usd": 57.29
             }
           ],
-          "gross_edge_bps": 66.78,
-          "executable_net_edge_bps": 42.35,
-          "net_profit_usd": 126.35,
-          "depth_usd": 29796.0493,
-          "capital_usd": 29837.0789,
-          "days_to_resolution": 705.1196,
-          "annualized_pct": 0.22,
+          "gross_edge_bps": 64.96,
+          "executable_net_edge_bps": 40.46,
+          "net_profit_usd": 134.96,
+          "depth_usd": 33306.5091,
+          "capital_usd": 33358.4162,
+          "days_to_resolution": 703.7603,
+          "annualized_pct": 0.21,
           "hurdle_met": false,
           "capital_lock_class": "long",
           "resolution_at_by_venue": {
@@ -1378,9 +1718,9 @@
           "rule_match": "unverified",
           "rule_screen": "passed",
           "rule_review": "pending",
-          "first_seen_at": "2026-12-03T12:08:50.306Z",
-          "last_seen_at": "2026-12-03T12:08:50.306Z",
-          "open_seconds": 0
+          "first_seen_at": "2026-12-04T20:41:37.295Z",
+          "last_seen_at": "2026-12-04T20:46:15.247Z",
+          "open_seconds": 277
         }
       ]
     }
@@ -1427,12 +1767,12 @@
       "last": {
         "gross_cents": 0.8,
         "net_cents": 0.56,
-        "annualized_pct": 0.22,
-        "executable_size": 30036.34,
+        "annualized_pct": 0.21,
+        "executable_size": 33575.11,
         "status": "rejected"
       },
       "first_seen_at": "2026-09-05T17:23:26.743Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z"
+      "last_seen_at": "2026-12-04T20:46:15.247Z"
     },
     {
       "pair_id": "KXRECOGSOMALI-29-27|will-trump-recognize-somaliland-before-2027",
@@ -1473,14 +1813,14 @@
       },
       "hedged": false,
       "last": {
-        "gross_cents": -0.6,
-        "net_cents": -0.84,
+        "gross_cents": -1.1,
+        "net_cents": -1.34,
         "annualized_pct": 5.38,
         "executable_size": 298.78,
         "status": "no_edge"
       },
       "first_seen_at": "2026-09-05T15:55:38.252Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z"
+      "last_seen_at": "2026-12-04T20:46:15.247Z"
     },
     {
       "pair_id": "KXFRENCHPRES-27-MLEP|will-marine-le-pen-win-the-2027-french-presidential-election",
@@ -1528,61 +1868,28 @@
         "status": "rejected"
       },
       "first_seen_at": "2026-09-05T17:23:26.743Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z"
+      "last_seen_at": "2026-12-04T20:46:15.247Z"
     },
     {
-      "pair_id": "KXMVECROSSCATEGORY-S20265HNOJ7HYQMWTAZ6G-YNT5YKUK3|us-agrees-to-a-new-trade-deal-with-south-africa-before-2027",
-      "title": "U.S. agrees to a new trade deal with \"South Africa\" before 2027?",
-      "category": "finance",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S20265HNOJ7HYQMWTAZ6G-YNT5YKUK3",
-        "title": "yes Nepal,yes Namibia,yes South Africa,yes United Arab Emirates,yes Bahrain",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "us-agrees-to-a-new-trade-deal-with-south-africa-before-2027",
-        "question": "U.S. agrees to a new trade deal with \"South Africa\" before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,africa,us;anchors=south,africa,us;resolution=weak_shared_resolution_terms",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026BZAJ2BUPHGAFIOOP-DCZ6ISQUV|will-marco-rubio-win-the-2028-us-presidential-election",
-      "title": "Will Marco Rubio win the 2028 US Presidential Election?",
+      "pair_id": "KXMVECROSSCATEGORY-S20263SZ5O6B2N3SYBGVH-5M64K447A|will-lebron-james-win-the-2028-democratic-presidential-nomination",
+      "title": "Will LeBron James win the 2028 Democratic presidential nomination?",
       "category": "politics",
       "source": "discovery",
       "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026BZAJ2BUPHGAFIOOP-DCZ6ISQUV",
-        "title": "no Rubio Nu,no Sheffield United wins by more than 2.5 goals,yes Tottenham,yes Al-Taawoun,yes Al Hilal,yes Al-Shabab,no Aston Villa,yes Bayern Munich,yes Roma,no Sabah Masazir,yes Atletico,no Real Betis,yes Over 1.5 goals scored",
+        "ticker": "KXMVECROSSCATEGORY-S20263SZ5O6B2N3SYBGVH-5M64K447A",
+        "title": "yes LeBron James: 6+,no Atlanta wins by over 9.5 points",
         "resolution_at": null,
         "rules_excerpt": null
       },
       "polymarket": {
-        "slug": "will-marco-rubio-win-the-2028-us-presidential-election",
-        "question": "Will Marco Rubio win the 2028 US Presidential Election?",
+        "slug": "will-lebron-james-win-the-2028-democratic-presidential-nomination",
+        "question": "Will LeBron James win the 2028 Democratic presidential nomination?",
         "resolution_at": "2028-11-08T04:59:00.000Z",
         "rules_excerpt": null
       },
       "resolution_gap_days": null,
       "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=rubio,us,win;anchors=rubio,us",
+      "rule_screen_detail": "shared=lebron,james,win;anchors=lebron,james",
       "rule_review": "none",
       "review": null,
       "hedged": false,
@@ -1593,29 +1900,293 @@
         "executable_size": null,
         "status": "rejected"
       },
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z"
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z"
     },
     {
-      "pair_id": "KXMVECROSSCATEGORY-S2026BZAJ2BUPHGAFIOOP-DCZ6ISQUV|will-person-al-win-the-2028-us-presidential-election",
-      "title": "Will Person AL win the 2028 US Presidential Election?",
+      "pair_id": "KXMVECROSSCATEGORY-S20263SZ5O6B2N3SYBGVH-5M64K447A|will-lebron-james-win-the-2028-us-presidential-election",
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
       "category": "politics",
       "source": "discovery",
       "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026BZAJ2BUPHGAFIOOP-DCZ6ISQUV",
-        "title": "no Rubio Nu,no Sheffield United wins by more than 2.5 goals,yes Tottenham,yes Al-Taawoun,yes Al Hilal,yes Al-Shabab,no Aston Villa,yes Bayern Munich,yes Roma,no Sabah Masazir,yes Atletico,no Real Betis,yes Over 1.5 goals scored",
+        "ticker": "KXMVECROSSCATEGORY-S20263SZ5O6B2N3SYBGVH-5M64K447A",
+        "title": "yes LeBron James: 6+,no Atlanta wins by over 9.5 points",
         "resolution_at": null,
         "rules_excerpt": null
       },
       "polymarket": {
-        "slug": "will-person-al-win-the-2028-us-presidential-election",
-        "question": "Will Person AL win the 2028 US Presidential Election?",
+        "slug": "will-lebron-james-win-the-2028-us-presidential-election",
+        "question": "Will LeBron James win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-08T04:59:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=lebron,james,win;anchors=lebron,james",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S202663XKH3J6WK7TYBLC-UIP2VABL7|will-lebron-james-win-the-2028-us-presidential-election",
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S202663XKH3J6WK7TYBLC-UIP2VABL7",
+        "title": "yes PSG,yes LeBron James: 15+,yes Victor Wembanyama: 20+,yes LeBron James: 4+,no Louisiana Tech wins by over 3.5 points,yes New Mexico wins by over 2.5 points,yes Boise St. wins by over 9.5 points,no Utah wins by over 7.5 points",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-lebron-james-win-the-2028-us-presidential-election",
+        "question": "Will LeBron James win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-08T04:59:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=lebron,james,win;anchors=lebron,james",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S202672I5KX5EVVKSBLVH-5FYF4BGGU|will-lebron-james-win-the-2028-us-presidential-election",
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S202672I5KX5EVVKSBLVH-5FYF4BGGU",
+        "title": "no Jalen Johnson: 30+,no Nickeil Alexander-Walker: 30+,no Joel Embiid: 35+,no LeBron James: 20+,no Tyrese Maxey: 35+,no Philadelphia wins by over 5.5 points,no Over 256.5 points",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-lebron-james-win-the-2028-us-presidential-election",
+        "question": "Will LeBron James win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-08T04:59:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=lebron,james,win;anchors=lebron,james",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S202672I5KX5EVVKSBLVH-LEJLHR3O2|will-lebron-james-win-the-2028-us-presidential-election",
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S202672I5KX5EVVKSBLVH-LEJLHR3O2",
+        "title": "no Jalen Johnson: 30+,no Nickeil Alexander-Walker: 30+,no Joel Embiid: 35+,no LeBron James: 30+,no Tyrese Maxey: 35+,no Philadelphia wins by over 5.5 points,no Over 256.5 points",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-lebron-james-win-the-2028-us-presidential-election",
+        "question": "Will LeBron James win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-08T04:59:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=lebron,james,win;anchors=lebron,james",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S2026HYRPNNMXHWD5Q3HY-5EPLNQONL|will-lebron-james-win-the-2028-us-presidential-election",
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S2026HYRPNNMXHWD5Q3HY-5EPLNQONL",
+        "title": "no LeBron James: 2+,no Dylan Harper: 20+,yes Texas Tech wins by over 2.5 points,yes Justin Jefferson: 1+",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-lebron-james-win-the-2028-us-presidential-election",
+        "question": "Will LeBron James win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-08T04:59:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=lebron,james,win;anchors=lebron,james",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S2026JNG3NN725NKITMWC-VFNKOP5PZ|will-lebron-james-win-the-2028-us-presidential-election",
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S2026JNG3NN725NKITMWC-VFNKOP5PZ",
+        "title": "yes Aston Villa,yes Bournemouth,yes Liverpool,yes Manchester United,yes Barcelona,no Dyson Daniels: 20+,no Nickeil Alexander-Walker: 30+,no LeBron James: 30+,yes Tyrese Maxey: 15+,no VJ Edgecombe: 25+,no Kyrie Irving: 30+,yes Joel Embiid: 6+,yes Inter,yes Napoli",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-lebron-james-win-the-2028-us-presidential-election",
+        "question": "Will LeBron James win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-08T04:59:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=us,lebron,james;anchors=us,lebron,james",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S2026MYV54VPSVU7DA6R6-SZAY3CP4Z|will-lebron-james-win-the-2028-us-presidential-election",
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S2026MYV54VPSVU7DA6R6-SZAY3CP4Z",
+        "title": "no Victor Wembanyama: 4+,yes Victor Wembanyama: 40+,yes Philadelphia wins by over 1.5 points,no Dyson Daniels: 3+,no Onyeka Okongwu: 2+,no LeBron James: 2+,no VJ Edgecombe: 3+",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-lebron-james-win-the-2028-us-presidential-election",
+        "question": "Will LeBron James win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-08T04:59:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=win,lebron,james;anchors=lebron,james",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S2026TKLDPMEK3WHVYV2Q-HJDHSVAUH|will-lebron-james-win-the-2028-us-presidential-election",
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S2026TKLDPMEK3WHVYV2Q-HJDHSVAUH",
+        "title": "yes LeBron James: 6+,yes Tyrese Maxey: 20+,yes Joel Embiid: 8+,yes Utah wins by over 1.5 points,yes Texas Tech wins by over 1.5 points,yes Over 56.5 points",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-lebron-james-win-the-2028-us-presidential-election",
+        "question": "Will LeBron James win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-08T04:59:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=lebron,james,win;anchors=lebron,james",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S2026YKKGZPWLHJJF3JIS-PZHCGCDEW|will-person-cp-win-the-2028-us-presidential-election",
+      "title": "Will Person CP win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S2026YKKGZPWLHJJF3JIS-PZHCGCDEW",
+        "title": "yes Olimpia,yes Bayern Munich wins by more than 1.5 goals,yes Sheffield United,no Alaves over 2.5 goals,no Espanyol over 1.5 goals,yes Sporting CP,yes PSG,yes Over 2.5 goals scored,yes Over 1.5 goals scored",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-person-cp-win-the-2028-us-presidential-election",
+        "question": "Will Person CP win the 2028 US Presidential Election?",
         "resolution_at": "2028-11-07T00:00:00.000Z",
         "rules_excerpt": null
       },
       "resolution_gap_days": null,
       "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=us,win,al;anchors=us,al",
+      "rule_screen_detail": "shared=win,us,cp;anchors=us,cp",
       "rule_review": "none",
       "review": null,
       "hedged": false,
@@ -1626,239 +2197,8 @@
         "executable_size": null,
         "status": "rejected"
       },
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026DS6M4VIBW5X7AYKN-HJBQDUMCZ|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026DS6M4VIBW5X7AYKN-HJBQDUMCZ",
-        "title": "yes Miami,yes Liberty,yes New Mexico,yes Boise St.,yes Utah,yes Montana St.,yes Indiana,yes Georgia,yes Toledo,yes North Dakota,yes UTSA,yes Miami (FL),yes South Dakota St.,yes Los Angeles R,yes Buffalo,yes Minnesota,yes Cincinnati,yes Detroit,yes Green Bay,yes Chicago,yes Tampa Bay,yes Philadelphia,yes San Francisco,yes Washington,yes Seattle",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=north,south;anchors=north,south",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026QCKPIFBATNJ4V2R7-KD3TDCBLA|us-agrees-to-a-new-trade-deal-with-south-africa-before-2027",
-      "title": "U.S. agrees to a new trade deal with \"South Africa\" before 2027?",
-      "category": "finance",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026QCKPIFBATNJ4V2R7-KD3TDCBLA",
-        "title": "yes Nepal,yes Namibia,yes South Africa,yes United Arab Emirates,yes Nepal A",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "us-agrees-to-a-new-trade-deal-with-south-africa-before-2027",
-        "question": "U.S. agrees to a new trade deal with \"South Africa\" before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=south,africa,us;anchors=south,africa,us;resolution=weak_shared_resolution_terms",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026VNIYRO4M62UOO2UZ-T3BUQRYDH|will-party-a-win-the-2028-us-presidential-election",
-      "title": "Will Party A win the 2028 US Presidential Election?",
-      "category": "politics",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026VNIYRO4M62UOO2UZ-T3BUQRYDH",
-        "title": "yes Leeds United,yes Manchester United,no Toulouse wins by more than 1.5 goals,yes Over 0.5 goals scored",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-party-a-win-the-2028-us-presidential-election",
-        "question": "Will Party A win the 2028 US Presidential Election?",
-        "resolution_at": "2028-11-07T00:00:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=us,win;anchors=us;resolution=weak_shared_resolution_terms",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026VNIYRO4M62UOO2UZ-T3BUQRYDH|will-party-b-win-the-2028-us-presidential-election",
-      "title": "Will Party B win the 2028 US Presidential Election?",
-      "category": "politics",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026VNIYRO4M62UOO2UZ-T3BUQRYDH",
-        "title": "yes Leeds United,yes Manchester United,no Toulouse wins by more than 1.5 goals,yes Over 0.5 goals scored",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-party-b-win-the-2028-us-presidential-election",
-        "question": "Will Party B win the 2028 US Presidential Election?",
-        "resolution_at": "2028-11-07T00:00:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=us,win;anchors=us;resolution=weak_shared_resolution_terms",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026VNIYRO4M62UOO2UZ-T3BUQRYDH|will-party-c-win-the-2028-us-presidential-election",
-      "title": "Will Party C win the 2028 US Presidential Election?",
-      "category": "politics",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026VNIYRO4M62UOO2UZ-T3BUQRYDH",
-        "title": "yes Leeds United,yes Manchester United,no Toulouse wins by more than 1.5 goals,yes Over 0.5 goals scored",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-party-c-win-the-2028-us-presidential-election",
-        "question": "Will Party C win the 2028 US Presidential Election?",
-        "resolution_at": "2028-11-07T00:00:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=us,win;anchors=us;resolution=weak_shared_resolution_terms",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026VNIYRO4M62UOO2UZ-T3BUQRYDH|will-party-d-win-the-2028-us-presidential-election",
-      "title": "Will Party D win the 2028 US Presidential Election?",
-      "category": "politics",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026VNIYRO4M62UOO2UZ-T3BUQRYDH",
-        "title": "yes Leeds United,yes Manchester United,no Toulouse wins by more than 1.5 goals,yes Over 0.5 goals scored",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-party-d-win-the-2028-us-presidential-election",
-        "question": "Will Party D win the 2028 US Presidential Election?",
-        "resolution_at": "2028-11-07T00:00:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=us,win;anchors=us;resolution=weak_shared_resolution_terms",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z"
-    },
-    {
-      "pair_id": "KXMVECROSSCATEGORY-S2026W7IHT6QVLJYB74UW-AUHHBT2XN|will-north-korea-invade-south-korea-before-2027",
-      "title": "Will North Korea invade South Korea before 2027?",
-      "category": "other",
-      "source": "discovery",
-      "kalshi": {
-        "ticker": "KXMVECROSSCATEGORY-S2026W7IHT6QVLJYB74UW-AUHHBT2XN",
-        "title": "yes Liberty,yes Georgia Southern,yes New Mexico,yes Boise St.,yes Utah,yes Montana St.,yes Indiana,yes Stephen F. Austin,yes Tarleton St.,yes Texas,yes Toledo,yes North Dakota,yes Miami (FL),yes South Dakota St.",
-        "resolution_at": null,
-        "rules_excerpt": null
-      },
-      "polymarket": {
-        "slug": "will-north-korea-invade-south-korea-before-2027",
-        "question": "Will North Korea invade South Korea before 2027?",
-        "resolution_at": "2027-01-01T04:59:00.000Z",
-        "rules_excerpt": null
-      },
-      "resolution_gap_days": null,
-      "rule_screen": "compound_market",
-      "rule_screen_detail": "shared=north,south;anchors=north,south",
-      "rule_review": "none",
-      "review": null,
-      "hedged": false,
-      "last": {
-        "gross_cents": null,
-        "net_cents": null,
-        "annualized_pct": null,
-        "executable_size": null,
-        "status": "rejected"
-      },
-      "first_seen_at": "2026-12-03T12:08:50.306Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z"
+      "first_seen_at": "2026-12-04T20:46:15.247Z",
+      "last_seen_at": "2026-12-04T20:46:15.247Z"
     },
     {
       "pair_id": "KXPRESPERSON-28-DTRU|will-donald-trump-win-the-2028-us-presidential-election",
@@ -1906,7 +2246,7 @@
         "status": "rejected"
       },
       "first_seen_at": "2026-09-05T17:23:26.743Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z"
+      "last_seen_at": "2026-12-04T20:46:15.247Z"
     },
     {
       "pair_id": "KXPRESPERSON-28-MRUB|will-marco-rubio-win-the-2028-us-presidential-election",
@@ -1954,7 +2294,337 @@
         "status": "rejected"
       },
       "first_seen_at": "2026-09-05T17:23:26.743Z",
-      "last_seen_at": "2026-12-03T12:08:50.306Z"
+      "last_seen_at": "2026-12-04T20:46:15.247Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S20263EVPIILN4FF6FMGV-A7LFU5SDJ|will-lebron-james-win-the-2028-us-presidential-election",
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S20263EVPIILN4FF6FMGV-A7LFU5SDJ",
+        "title": "no Atlanta wins by over 8.5 points,yes Philadelphia,yes San Antonio,yes Dyson Daniels: 20+,yes Jalen Johnson: 20+,yes LeBron James: 15+,no Naji Marshall: 6+,no Zaccharie Risacher: 6+,yes Detroit",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-lebron-james-win-the-2028-us-presidential-election",
+        "question": "Will LeBron James win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-08T04:59:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=win,lebron,james;anchors=lebron,james",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S20263UZCT5LLJBT6H5SV-PE5VDDLC4|will-person-cp-win-the-2028-us-presidential-election",
+      "title": "Will Person CP win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S20263UZCT5LLJBT6H5SV-PE5VDDLC4",
+        "title": "yes Bayern Munich,yes Sheffield United,yes Zaglebie Lubin,yes Alaves wins 1st Half,yes Alaves,yes Sporting CP,yes PSG,yes Roma",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-person-cp-win-the-2028-us-presidential-election",
+        "question": "Will Person CP win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-07T00:00:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=us,win,cp;anchors=us,cp",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S2026EUZALFLTA4NRKCJS-KDTON4TI3|will-person-cp-win-the-2028-us-presidential-election",
+      "title": "Will Person CP win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S2026EUZALFLTA4NRKCJS-KDTON4TI3",
+        "title": "yes Olimpia,yes Bayern Munich,no Over 4.5 goals scored,yes Sheffield United,no Sheffield United wins by more than 2.5 goals,yes Alaves,yes Sporting CP,yes PSG,yes Bologna,no Over 4.5 goals scored",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-person-cp-win-the-2028-us-presidential-election",
+        "question": "Will Person CP win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-07T00:00:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=us,win,cp;anchors=us,cp",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S2026JSJ3LGGB6FUUIFJD-TYENG7IYC|will-lebron-james-win-the-2028-us-presidential-election",
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S2026JSJ3LGGB6FUUIFJD-TYENG7IYC",
+        "title": "yes VJ Edgecombe: 4+,no Nickeil Alexander-Walker: 30+,no Tyrese Maxey: 35+,yes LeBron James: 15+,yes Dyson Daniels: 6+,yes Jalen Johnson: 8+,yes VJ Edgecombe: 4+,yes Philadelphia wins by over 1.5 points,no Over 236.5 points",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-lebron-james-win-the-2028-us-presidential-election",
+        "question": "Will LeBron James win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-08T04:59:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=lebron,james,win;anchors=lebron,james",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S2026NP7WTL3U4RRFHV5F-LTMBEJLET|will-lebron-james-win-the-2028-us-presidential-election",
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S2026NP7WTL3U4RRFHV5F-LTMBEJLET",
+        "title": "yes LeBron James: 6+,yes Jalen Johnson: 8+,yes San Antonio wins by over 3.5 points,yes Liberty,yes Boise St.,yes Utah wins by over 2.5 points",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-lebron-james-win-the-2028-us-presidential-election",
+        "question": "Will LeBron James win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-08T04:59:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=lebron,james,win;anchors=lebron,james",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S2026PKTHW6GO6O5WLQNG-6OCHMK2ZN|will-lebron-james-win-the-2028-us-presidential-election",
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S2026PKTHW6GO6O5WLQNG-6OCHMK2ZN",
+        "title": "yes Jalen Johnson: 15+,yes Joel Embiid: 15+,yes LeBron James: 15+,yes Tyrese Maxey: 15+,yes San Antonio wins by over 1.5 points,yes San Francisco",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-lebron-james-win-the-2028-us-presidential-election",
+        "question": "Will LeBron James win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-08T04:59:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=lebron,james,win;anchors=lebron,james",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S2026Q7D56QIFVRE67END-J4RIOYG2U|will-lebron-james-win-the-2028-us-presidential-election",
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S2026Q7D56QIFVRE67END-J4RIOYG2U",
+        "title": "yes LeBron James: 6+,yes Kyrie Irving: 4+,yes Jalen Johnson: 15+,yes Tyrese Maxey: 15+,yes Cooper Flagg: 15+,yes Victor Wembanyama: 25+,no Atlanta wins by over 9.5 points",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-lebron-james-win-the-2028-us-presidential-election",
+        "question": "Will LeBron James win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-08T04:59:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=lebron,james,win;anchors=lebron,james",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S2026QRKD2J6GATDZV7NJ-2CKY762Y5|will-person-cp-win-the-2028-us-presidential-election",
+      "title": "Will Person CP win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S2026QRKD2J6GATDZV7NJ-2CKY762Y5",
+        "title": "yes Olimpia,yes Bayern Munich,yes Bayern Munich over 1.5 goals,no Sheffield United wins by more than 2.5 goals,yes Alaves,no Alaves wins by more than 2.5 goals,yes Sporting CP,yes PSG,yes Reg Time: Universitario,no Bologna wins by more than 1.5 goals",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-person-cp-win-the-2028-us-presidential-election",
+        "question": "Will Person CP win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-07T00:00:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=us,win,cp;anchors=us,cp",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S2026U3QJWGHIYSAWO7CG-2SN6XGWML|will-lebron-james-win-the-2028-us-presidential-election",
+      "title": "Will LeBron James win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S2026U3QJWGHIYSAWO7CG-2SN6XGWML",
+        "title": "yes Atlanta wins by over 1.5 points,yes Jalen Johnson: 15+,yes Nickeil Alexander-Walker: 15+,yes LeBron James: 15+,yes Tyrese Maxey: 20+,yes Philadelphia wins by over 1.5 points,yes Over 220.5 points",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-lebron-james-win-the-2028-us-presidential-election",
+        "question": "Will LeBron James win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-08T04:59:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=win,lebron,james;anchors=lebron,james",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z"
+    },
+    {
+      "pair_id": "KXMVECROSSCATEGORY-S2026VCACAHUFYPHVPM6N-OWCZ7SH5O|will-person-cp-win-the-2028-us-presidential-election",
+      "title": "Will Person CP win the 2028 US Presidential Election?",
+      "category": "politics",
+      "source": "discovery",
+      "kalshi": {
+        "ticker": "KXMVECROSSCATEGORY-S2026VCACAHUFYPHVPM6N-OWCZ7SH5O",
+        "title": "yes Olimpia,yes Sheffield United,yes Zaglebie Lubin,yes Tie,yes Alaves wins 1st Half,yes Alaves,yes Sporting CP,yes PSG,yes Bologna",
+        "resolution_at": null,
+        "rules_excerpt": null
+      },
+      "polymarket": {
+        "slug": "will-person-cp-win-the-2028-us-presidential-election",
+        "question": "Will Person CP win the 2028 US Presidential Election?",
+        "resolution_at": "2028-11-07T00:00:00.000Z",
+        "rules_excerpt": null
+      },
+      "resolution_gap_days": null,
+      "rule_screen": "compound_market",
+      "rule_screen_detail": "shared=us,win,cp;anchors=us,cp",
+      "rule_review": "none",
+      "review": null,
+      "hedged": false,
+      "last": {
+        "gross_cents": null,
+        "net_cents": null,
+        "annualized_pct": null,
+        "executable_size": null,
+        "status": "rejected"
+      },
+      "first_seen_at": "2026-12-04T20:41:37.295Z",
+      "last_seen_at": "2026-12-04T20:41:37.295Z"
     }
   ],
   "paper_positions": [
