@@ -1,6 +1,6 @@
 {
  "hinweis": "Run timestamp, backend mode, and principles of the daily analysis run.",
- "stand_utc": "2026-12-11T09:42:47+00:00",
+ "stand_utc": "2026-12-12T10:52:36+00:00",
  "backend": "mock",
  "schritte": {
   "collector": "fehlgeschlagen (HTTPStatusError) -- vorhandene Alert-Rows werden weiterverwendet",
